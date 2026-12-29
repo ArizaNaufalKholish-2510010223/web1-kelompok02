@@ -1,6 +1,6 @@
 # Logbook Kelompok 02
 
-## Minggu ke-… (tanggal)
+## Minggu ke-… (tanggal) 
 
 | Anggota | Yang dikerjakan | Kendala | Rencana minggu depan |
 |---|---|---|---|

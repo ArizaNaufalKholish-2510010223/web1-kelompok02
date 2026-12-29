@@ -1,4 +1,4 @@
-// Visualisasi laporan dashboard.
+// Visualisasi laporan dashboard. 
 function renderReport() {
   const bars = document.getElementById('status-bars');
   if (!bars) return;

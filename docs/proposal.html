@@ -1,0 +1,31 @@
+<!doctype html><html lang="id"><meta charset="utf-8"><title>Proposal Lab Informatika</title><style>@page{size:A4;margin:18mm}body{font:15px/1.5 Arial;color:#122337}h1,h2{color:#224ddd}section{break-before:page}pre{background:#eef3ff;padding:16px;font-size:13px}article{display:flex;gap:10px}article pre{flex:1}td{padding:8px;border-bottom:1px solid #bbc}</style>
+<b>KELOMPOK 02 · PEMROGRAMAN WEB 1</b><h1>Lab Informatika</h1><p>Tema 2 · Laboratorium komputer prodi fiktif di Gedung B.</p>
+<h2>Pengguna dan kebutuhan</h2><p>Mahasiswa membutuhkan jadwal kelas dan rincian fasilitas sebelum praktikum. Mereka dapat membaca tata tertib dan memeriksa permintaan peminjaman melalui formulir simulasi.</p><p>Asisten laboratorium memantau pinjaman ruang dan alat. Mereka mencari kode pinjaman, memperbarui status pengembalian dan menandai fasilitas yang sedang dirawat.</p>
+<h2>Peta situs</h2><p>Beranda ↔ Profil ↔ Fasilitas ↔ Kontak. Footer menuju Ringkasan admin. Sidebar menghubungkan Ringkasan, Peminjaman, Inventaris dan Laporan. Navbar menyediakan tautan kembali ke Beranda.</p>
+<h2>Pembagian halaman dan peran</h2><table><tr><td>A</td><td>Ariza Naufal Kholish</td><td>Ketua dan integrator • Beranda, Ringkasan, navigasi, integrasi, Pages</td></tr><tr><td>B</td><td>Desti Fatimatuzzahra</td><td>Profil dan tata tertib • Laporan, dokumentasi kelompok</td></tr><tr><td>C</td><td>Muhammad Shaufi</td><td>Kontak dan validasi • Peminjaman, pencarian, filter, tambah, hapus, pengembalian</td></tr><tr><td>D</td><td>Muhammad Nabil Syahriza</td><td>Fasilitas dan filter • Inventaris, uji silang dan dokumentasi</td></tr></table>
+<section><h2>Sketsa Beranda</h2><article><pre>Desktop
+Logo      Profil   Fasilitas   Kontak
+Judul dan pengantar     | Foto lab
+Tombol jadwal           |
+Jadwal praktikum
+Hari | Jam | Mata kuliah | Ruang
+Lokasi                        Admin</pre><pre>Ponsel
+Logo       Menu
+Judul
+Tombol jadwal
+Foto lab
+Tabel jadwal
+Lokasi dan Admin</pre></article>
+<h2>Sketsa Data Peminjaman</h2><article><pre>Desktop
+Lab Informatika           Akun
+Sidebar | Data       Tambah
+        | Cari       Filter
+        | Kode  Nama  Aksi
+        | Baris pinjaman</pre><pre>Ponsel
+Menu        Akun
+Judul dan Tambah
+Cari dan filter
+Tabel bergulir
+Modal detail</pre></article>
+<h2>Identitas visual</h2><p>Warna teks #122337, latar #F1F5FC, tombol #224DDD, permukaan #FFFFFF. Font Trebuchet MS dan Arial untuk situs publik, font sistem Bootstrap untuk dashboard.</p>
+<h2>Struktur data</h2><p>Kode, nama peminjam, ruang atau alat, jumlah, status. Alur status dari Menunggu ke Disetujui, Dipinjam, kemudian Dikembalikan. Inventaris mencatat kategori, kapasitas dan ketersediaan.</p></section></html>

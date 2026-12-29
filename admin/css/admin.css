@@ -14,10 +14,10 @@ a:hover { color: var(--bs-link-hover-color); }
 .btn-primary {
   --bs-btn-bg: #224ddd;
   --bs-btn-border-color: #224ddd;
-  --bs-btn-hover-bg: #8d381c;
-  --bs-btn-hover-border-color: #8d381c;
-  --bs-btn-active-bg: #792e15;
-  --bs-btn-active-border-color: #792e15;
+  --bs-btn-hover-bg: #153893;
+  --bs-btn-hover-border-color: #153893;
+  --bs-btn-active-bg: #122337;
+  --bs-btn-active-border-color: #122337;
   --bs-btn-focus-shadow-rgb: 34, 77, 221;
 }
 .btn-outline-primary {
@@ -25,26 +25,26 @@ a:hover { color: var(--bs-link-hover-color); }
   --bs-btn-border-color: #224ddd;
   --bs-btn-hover-bg: #224ddd;
   --bs-btn-hover-border-color: #224ddd;
-  --bs-btn-active-bg: #8d381c;
-  --bs-btn-active-border-color: #8d381c;
+  --bs-btn-active-bg: #153893;
+  --bs-btn-active-border-color: #153893;
   --bs-btn-focus-shadow-rgb: 34, 77, 221;
 }
 .admin-navbar { min-height: 72px; background: var(--admin-ink); color: #fff; }
 .admin-navbar .nav-link, .admin-navbar .navbar-brand { color: #fff; }
-.admin-navbar .nav-link:hover, .admin-navbar .nav-link:focus { color: #f4c5a9; }
+.admin-navbar .nav-link:hover, .admin-navbar .nav-link:focus { color: #ccdcff; }
 .admin-brand { display: flex; align-items: center; gap: .1rem; font-family: Georgia, serif; font-size: 1.45rem; font-weight: 700; letter-spacing: -.05em; }
-.admin-brand span:not(.admin-logo) { color: #e8a477; }
+.admin-brand span:not(.admin-logo) { color: #98bcff; }
 .admin-brand small { align-self: end; margin-left: .5rem; margin-bottom: .25rem; padding: .15rem .3rem; border: 1px solid #ffffff77; border-radius: .15rem; font: 700 .52rem Arial, sans-serif; letter-spacing: .1em; }
-.admin-logo { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; margin-right: .45rem; border-radius: 50%; background: #bd6545; font: 1.3rem Arial, sans-serif; letter-spacing: 0; }
+.admin-logo { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; margin-right: .45rem; border-radius: 50%; background: #224ddd; font: 1.3rem Arial, sans-serif; letter-spacing: 0; }
 .admin-notice { border-radius: 50%; background: #e5b66c; color: #122337; }
 .admin-toggler { border-color: #fff9; }
 .admin-toggler .navbar-toggler-icon { filter: invert(1); }
 .admin-layout { min-height: calc(100vh - 124px); }
-.admin-sidebar { background: #fffdf8; border-right: 1px solid var(--admin-line); }
+.admin-sidebar { background: #ffffff; border-right: 1px solid var(--admin-line); }
 .admin-sidebar .offcanvas-body { padding: 1.6rem .8rem; }
-.admin-sidebar .nav-link { display: flex; align-items: center; gap: .75rem; margin-bottom: .2rem; padding: .7rem .9rem; border-radius: .4rem; color: #536055; font-size: .9rem; font-weight: 600; }
+.admin-sidebar .nav-link { display: flex; align-items: center; gap: .75rem; margin-bottom: .2rem; padding: .7rem .9rem; border-radius: .4rem; color: #45566d; font-size: .9rem; font-weight: 600; }
 .admin-sidebar .nav-link span { width: 1.2rem; font-size: 1.2rem; text-align: center; }
-.admin-sidebar .nav-link:hover { background: #f1e6da; color: var(--admin-ink); }
+.admin-sidebar .nav-link:hover { background: #edf3ff; color: var(--admin-ink); }
 .admin-sidebar .nav-link.active { background: #f8e5da; color: #8f3418; }
 .sidebar-label { display: block; margin: .5rem .9rem .7rem; color: #8a8f86; font-size: .65rem; font-weight: 800; letter-spacing: .14em; }
 .sidebar-label-lower { margin-top: 2rem; }
@@ -57,10 +57,10 @@ a:hover { color: var(--bs-link-hover-color); }
 .card-header { padding: 1.25rem 1.4rem; }
 .card-body { padding: 1.4rem; }
 .stat-card { position: relative; overflow: hidden; }
-.stat-card::before { content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 4px; background: #bd6545; }
+.stat-card::before { content: ''; position: absolute; top: 0; left: 0; bottom: 0; width: 4px; background: #224ddd; }
 .col:nth-child(2) .stat-card::before { background: #d4a847; }
 .col:nth-child(3) .stat-card::before { background: #648a78; }
-.col:nth-child(4) .stat-card::before { background: #304f3b; }
+.col:nth-child(4) .stat-card::before { background: #153893; }
 .stat-card .card-body { display: flex; flex-direction: column; align-items: flex-start; min-height: 150px; }
 .stat-label { margin: 0 0 .8rem; color: #5d665e; font-size: .8rem; font-weight: 700; }
 .stat-card strong { color: var(--admin-ink); font-size: 2.5rem; line-height: 1; }
@@ -92,8 +92,8 @@ a:hover { color: var(--bs-link-hover-color); }
 .report-fill { display: block; height: 100%; width: var(--bar-width); border-radius: inherit; background: #224ddd; }
 .report-bar:nth-child(2) .report-fill { background: #d9aa52; }
 .report-bar:nth-child(3) .report-fill { background: #648a78; }
-.report-bar:nth-child(4) .report-fill { background: #304f3b; }
-.admin-footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 2rem; border-top: 1px solid var(--admin-line); background: #fffdf8; color: #6e776c; font-size: .72rem; }
+.report-bar:nth-child(4) .report-fill { background: #153893; }
+.admin-footer { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 2rem; border-top: 1px solid var(--admin-line); background: #ffffff; color: #6e776c; font-size: .72rem; }
 .skip-admin { position: fixed; top: .5rem; left: .5rem; z-index: 2000; padding: .7rem 1rem; background: #fff; }
 [hidden] { display: none; }
 @media (max-width: 991.98px) {
@@ -110,3 +110,17 @@ a:hover { color: var(--bs-link-hover-color); }
   .page-heading h1 { font-size: 2rem; }
   .admin-footer { flex-direction: column; }
 }
+
+@font-face{font-family:Manrope;src:url('../../assets/manrope.ttf') format('truetype');font-weight:200 800;font-display:swap}
+body,.admin-brand,.admin-main h1,.admin-main h2,.stat-card strong{font-family:Manrope,Arial,sans-serif}
+.admin-brand{gap:0;letter-spacing:-.045em}
+.admin-logo{background:#224ddd;font:bold 16px monospace;letter-spacing:-2px;border-radius:9px;width:36px;height:36px}
+.admin-brand small{align-self:center;margin-bottom:0}
+.admin-sidebar,.admin-main .card,.admin-main .card-header{background:white}
+.admin-sidebar .nav-link.active{color:#1941bc;background:#eaf0ff}
+.admin-main .card{border:1px solid #d7e1ed;box-shadow:0 4px 14px #132c5605;border-radius:16px}
+.admin-main h1{letter-spacing:-.045em;font-weight:800}
+.admin-main .kicker,.stat-card strong{color:#224ddd}
+.admin-main .info-callout{background:#edf3ff;color:#17316c}
+.admin-main .stat-card{border-top:3px solid #224ddd}
+.admin-main .table-responsive{max-width:100%}

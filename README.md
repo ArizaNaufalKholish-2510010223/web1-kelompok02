@@ -32,3 +32,7 @@ Bootstrap 5.3 lokal untuk dashboard, lisensi MIT di admin/vendor/bootstrap-licen
 - [laptop](https://images.unsplash.com/photo-1496181133206-80ce9b88a853)
 - [meja](https://images.unsplash.com/photo-1497366754035-f200968a6e72)
 - [layar](https://images.unsplash.com/photo-1517694712202-14dd9538aa97)
+
+## Versi LabIF
+
+Ilustrasi isometrik studio.webp dibuat menggunakan OpenAI ImageGen. Font [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope) disertakan dengan SIL Open Font License di assets/OFL.txt. Pilih hari di Beranda untuk menyaring praktikum. Status pemeliharaan dari Inventaris admin dibaca pada halaman Fasilitas dan saat validasi formulir di peramban yang sama. Pengajuan publik hanya simulasi dan tidak mengirim data ke server.

@@ -16,7 +16,9 @@ if (menuToggle && primaryNav) {
     if (event.target.closest('a')) setMenuOpen(false);
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setMenuOpen(false);
+    if (event.key !== 'Escape' || !primaryNav.classList.contains('is-open')) return;
+    setMenuOpen(false);
+    menuToggle.focus();
   });
 }
 

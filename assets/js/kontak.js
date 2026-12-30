@@ -36,5 +36,6 @@ function checkAvailability() {
   chosen.setCustomValidity(weekday === 0 || weekday === 6 ? 'Pilih Senin sampai Jumat.' : '');
   itemField.setCustomValidity(saved[itemField.value] === false ? 'Fasilitas sedang dalam perawatan.' : '');
 }
+document.getElementById('tanggal').addEventListener('input', checkAvailability);
 itemField.addEventListener('change', checkAvailability);
 contactForm.addEventListener('submit', checkAvailability, true);

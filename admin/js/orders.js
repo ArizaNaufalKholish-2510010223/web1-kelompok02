@@ -60,7 +60,17 @@ function setupDataPage() {
   const body = document.getElementById('order-rows');
   if (!body) return;
   document.getElementById('order-search').addEventListener('input', renderOrders);
-  document.getElementById('status-filter').addEventListener('change', renderOrders);
+  const statusPicker = document.getElementById('status-filter');
+  function syncStatusLink() {
+    const url = new URL(location.href);
+    if (statuses.includes(statusPicker.value)) url.searchParams.set('status', statusPicker.value);
+    else url.searchParams.delete('status');
+    history.replaceState(null, '', url);
+    renderOrders();
+  }
+  const initial = new URLSearchParams(location.search).get('status');
+  if (statuses.includes(initial)) statusPicker.value = initial;
+  statusPicker.addEventListener('change', syncStatusLink);
   body.addEventListener('change', (event) => {
     if (!event.target.matches('select[data-code]')) return;
     const order = orders.find((item) => item.code === event.target.dataset.code);

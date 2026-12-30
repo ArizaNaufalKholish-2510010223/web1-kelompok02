@@ -1,31 +1,54 @@
-<!doctype html><html lang="id"><meta charset="utf-8"><title>Proposal Lab Informatika</title><style>@page{size:A4;margin:18mm}body{font:15px/1.5 Arial;color:#122337}h1,h2{color:#224ddd}section{break-before:page}pre{background:#eef3ff;padding:16px;font-size:13px}article{display:flex;gap:10px}article pre{flex:1}td{padding:8px;border-bottom:1px solid #bbc}</style>
-<b>KELOMPOK 02 · PEMROGRAMAN WEB 1</b><h1>Lab Informatika</h1><p>Tema 2 · Laboratorium komputer prodi fiktif di Gedung B.</p>
-<h2>Pengguna dan kebutuhan</h2><p>Mahasiswa membutuhkan jadwal kelas dan rincian fasilitas sebelum praktikum. Mereka dapat membaca tata tertib dan memeriksa permintaan peminjaman melalui formulir simulasi.</p><p>Asisten laboratorium memantau pinjaman ruang dan alat. Mereka mencari kode pinjaman, memperbarui status pengembalian dan menandai fasilitas yang sedang dirawat.</p>
-<h2>Peta situs</h2><p>Beranda ↔ Profil ↔ Fasilitas ↔ Kontak. Footer menuju Ringkasan admin. Sidebar menghubungkan Ringkasan, Peminjaman, Inventaris dan Laporan. Navbar menyediakan tautan kembali ke Beranda.</p>
-<h2>Pembagian halaman dan peran</h2><table><tr><td>A</td><td>Ariza Naufal Kholish</td><td>Ketua dan integrator • Beranda, Ringkasan, navigasi, integrasi, Pages</td></tr><tr><td>B</td><td>Desti Fatimatuzzahra</td><td>Profil dan tata tertib • Laporan, dokumentasi kelompok</td></tr><tr><td>C</td><td>Muhammad Shaufi</td><td>Kontak dan validasi • Peminjaman, pencarian, filter, tambah, hapus, pengembalian</td></tr><tr><td>D</td><td>Muhammad Nabil Syahriza</td><td>Fasilitas dan filter • Inventaris, uji silang dan dokumentasi</td></tr></table>
-<section><h2>Sketsa Beranda</h2><article><pre>Desktop
-Logo      Profil   Fasilitas   Kontak
-Judul dan pengantar     | Foto lab
-Tombol jadwal           |
-Jadwal praktikum
-Hari | Jam | Mata kuliah | Ruang
-Lokasi                        Admin</pre><pre>Ponsel
-Logo       Menu
-Judul
-Tombol jadwal
-Foto lab
-Tabel jadwal
-Lokasi dan Admin</pre></article>
-<h2>Sketsa Data Peminjaman</h2><article><pre>Desktop
-Lab Informatika           Akun
-Sidebar | Data       Tambah
-        | Cari       Filter
-        | Kode  Nama  Aksi
-        | Baris pinjaman</pre><pre>Ponsel
-Menu        Akun
-Judul dan Tambah
-Cari dan filter
-Tabel bergulir
-Modal detail</pre></article> 
-<h2>Identitas visual</h2><p>Warna teks #122337, latar #F1F5FC, tombol #224DDD, permukaan #FFFFFF. Font Trebuchet MS dan Arial untuk situs publik, font sistem Bootstrap untuk dashboard.</p>
-<h2>Struktur data</h2><p>Kode, nama peminjam, ruang atau alat, jumlah, status. Alur status dari Menunggu ke Disetujui, Dipinjam, kemudian Dikembalikan. Inventaris mencatat kategori, kapasitas dan ketersediaan.</p></section></html>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><link rel="icon" href="../assets/img/favicon.svg"><title>Proposal LabIF | Kelompok 02</title><style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font:10.8pt/1.43 Arial;color:#101e3c;background:#e8edf5}
+section{width:210mm;height:297mm;break-after:page;background:white;padding:13mm 15mm;margin:auto}
+section:last-child{break-after:auto}
+header{display:flex;justify-content:space-between;font:bold 8pt Arial;letter-spacing:1px;border-bottom:1px solid #b8c7e0;padding-bottom:3mm;color:#2155e7}
+h1,h2,h3,p,figure{margin:0}
+h1,.page-title{color:#101e3c;font-size:25pt;letter-spacing:-.75pt;margin:4mm 0 1mm;line-height:1.14}
+h2{font-size:14pt;letter-spacing:-.25pt;margin:4mm 0 1.5mm;color:#1743c6}
+p{margin-bottom:2mm}
+table{border-collapse:collapse;width:100%;font-size:9.5pt}
+td,th{padding:2mm;border-bottom:1px solid #ccd7e6;text-align:left}
+th{background:#eaf2ff}td:nth-child(2){width:46mm}td:first-child{font-weight:bold;color:#2155e7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+h3,figcaption{font-size:9pt;margin:1mm 0 2mm}
+.sketch{display:flex;gap:2mm;font-size:7.5pt;line-height:1.4}
+.wide,.phone{border:1px solid #8296b0;border-radius:4px;padding:1.5mm;flex:1}
+.phone{flex:0 0 24mm}
+.sketch b{display:block;background:#edf3ff;padding:1mm}
+.cols{display:flex;justify-content:space-between;margin:1mm 0;gap:3mm}
+hr{margin:2px;border:0;border-top:1px solid #dfe6f2}
+img{width:100%;display:block}
+figcaption{color:#455673;margin-top:1.3mm}
+small{font-size:8pt}
+@media screen{section{margin:10px auto}}
+section:first-child{font-size:11.5pt;line-height:1.5}
+section:first-child h2{margin:5mm 0 2mm}
+td,th{padding:2.3mm}
+section:last-child{padding-inline:9mm}
+section:last-child header{margin:0 5mm}
+section:last-child .grid{gap:3mm}
+section:last-child h2:not(.page-title){margin-top:6mm}
+figcaption{font-size:9.7pt;margin:2mm 0 3mm}
+section:last-child>p{margin:3mm 0}
+section:last-child small{display:block;margin-top:4mm;border-top:1px solid #b8c7e0;padding-top:2mm}
+</style></head><body><section><header><strong>LABIF &nbsp; / &nbsp; KELOMPOK 02</strong><span>PEMROGRAMAN WEB 1 &nbsp; &nbsp; &nbsp; PROPOSAL &nbsp; · &nbsp; 01 / 02</span></header>
+<h1>Lab Informatika</h1>
+<p>Tema 2 · Laboratorium Komputer Program Studi Informatika, Gedung B, lantai 2. Laboratorium fiktif ini melayani praktikum dan peminjaman fasilitas.</p>
+<h2>Pengguna dan kebutuhan</h2>
+<p><b>Mahasiswa</b> memeriksa hari, jam, dan ruang praktikum sebelum datang. Mereka juga perlu mengetahui fasilitas yang tersedia dan cara mengajukan peminjaman.</p>
+<p><b>Asisten lab</b> mencari catatan peminjaman berdasarkan kode atau nama. Mereka memperbarui status saat alat kembali dan menandai fasilitas yang sedang dirawat.</p>
+<h2>Peta situs</h2>
+<p>Menu utama menghubungkan Beranda, Profil Lab, Fasilitas, dan Kontak. Dari jadwal, mahasiswa dapat membuka rincian ruang lalu memilih fasilitas untuk dipinjam.</p>
+<p>Tautan di kaki halaman membuka Ringkasan admin. Menu samping menghubungkan Ringkasan, Peminjaman, Inventaris, dan Laporan. Bilah atas mengarah kembali ke situs publik.</p>
+<h2>Pembagian tugas</h2><table><thead><tr><th scope="col">Peran</th><th scope="col">Anggota</th><th scope="col">Halaman dan tanggung jawab</th></tr></thead><tr><td>A</td><td>Ariza Naufal Kholish</td><td>Ketua dan integrator • Beranda, Ringkasan, navigasi, integrasi, Pages</td></tr><tr><td>B</td><td>Desti Fatimatuzzahra</td><td>Profil dan tata tertib • Laporan, dokumentasi kelompok</td></tr><tr><td>C</td><td>Muhammad Shaufi</td><td>Kontak dan validasi • Peminjaman, pencarian, filter, tambah, hapus, pengembalian</td></tr><tr><td>D</td><td>Muhammad Nabil Syahriza</td><td>Fasilitas dan filter • Inventaris, uji silang dan dokumentasi</td></tr></table>
+<h2>Struktur data peminjaman</h2><p>Tabel memuat kode, peminjam, fasilitas, jumlah, status, dan aksi. Status berubah dari Menunggu menjadi Disetujui, Dipinjam, lalu Dikembalikan. Data simulasi tersimpan di peramban.</p>
+<h2>Warna dan tipografi</h2><p>Judul dan isi memakai Manrope dengan Arial sebagai cadangan. Dashboard juga memakai font sistem Bootstrap untuk kontrol dan tabel.</p>
+<div style="display:flex;gap:8px;font-size:9pt"><span style="background:#101E3C;color:white;padding:7px 10px;border:1px solid #dfe6f2">Teks #101E3C</span><span style="background:#2155E7;color:white;padding:7px 10px;border:1px solid #dfe6f2">Aksi #2155E7</span><span style="background:#EDF3FF;color:#101E3C;padding:7px 10px;border:1px solid #dfe6f2">Latar #EDF3FF</span><span style="background:#FFFFFF;color:#101E3C;padding:7px 10px;border:1px solid #dfe6f2">Panel #FFFFFF</span></div></section><section><header><strong>LABIF &nbsp; / &nbsp; KELOMPOK 02</strong><span>PEMROGRAMAN WEB 1 &nbsp; &nbsp; &nbsp; RANCANGAN RESPONSIF &nbsp; · &nbsp; 02 / 02</span></header>
+<h2 class="page-title">Beranda dan data peminjaman</h2><p>Sketsa menunjukkan susunan halaman. Tangkapan layar di bawahnya memperlihatkan situs lokal di kiri dan struktur HTML di panel Elements Chrome di kanan.</p>
+<div class="grid"><div><h3>Beranda · Laptop dan ponsel</h3><div class="sketch"><div class="wide"><b>LabIF &nbsp; Profil &nbsp; Fasilitas &nbsp; Kontak</b><div class="cols"><span>Judul<br>Lihat jadwal</span><span>Gambar lab</span></div><b>Jadwal &nbsp; | &nbsp; Informasi lab</b></div><div class="phone"><b>LabIF &nbsp; Menu</b>Judul<br>Gambar lab<br>Jadwal</div></div></div><div><h3>Data peminjaman · Laptop dan ponsel</h3><div class="sketch"><div class="wide"><b>Admin &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Akun</b><div class="cols"><span>Menu<br>Data</span><div> Cari &nbsp; Filter &nbsp; + Tambah<hr>Kode &nbsp; Nama &nbsp; Status <hr>Data peminjaman</div></div></div><div class="phone"><b>Menu &nbsp; Akun</b>Cari<br>Filter<br>Tabel &rarr;</div></div></div></div>
+<h2>Beranda</h2><div class="grid"><figure><img src="inspect/beranda-desktop.png" alt="beranda-desktop dengan Chrome DevTools"><figcaption>1366 × 1060 px · Navigasi lengkap dan jadwal</figcaption></figure><figure><img src="inspect/beranda-ponsel.png" alt="beranda-ponsel dengan Chrome DevTools"><figcaption>375 × 812 px · Menu ringkas dan ilustrasi di bawah judul</figcaption></figure></div>
+<h2>Data peminjaman</h2><div class="grid"><figure><img src="inspect/data-desktop.png" alt="data-desktop dengan Chrome DevTools"><figcaption>1366 × 1060 px · Menu samping dan tabel peminjaman</figcaption></figure><figure><img src="inspect/data-ponsel.png" alt="data-ponsel dengan Chrome DevTools"><figcaption>375 × 812 px · Pencarian dan filter tersusun vertikal</figcaption></figure></div>
+<p>Di ponsel, mahasiswa membuka navigasi dari tombol menu. Petugas dapat menggeser tabel ke samping untuk melihat status dan aksi pada setiap baris.</p><small>Ukuran di atas adalah ukuran simulasi Chrome DevTools pada laptop Windows. Ikon aplikasi pribadi disamarkan.</small></section></body></html>

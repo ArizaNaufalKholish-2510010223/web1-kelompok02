@@ -23,13 +23,27 @@ if (menuToggle && primaryNav) {
 }
 
 const dayPicker = document.querySelector('#hari');
-dayPicker?.addEventListener('change', () => {
-  const entries = document.querySelectorAll('[data-day]');
-  for (const entry of entries) {
-    entry.hidden = dayPicker.selectedIndex !== 0 && entry.dataset.day !== dayPicker.value;
+if (dayPicker) {
+  const scheduleList = document.getElementById('daftar-jadwal');
+  const entries = scheduleList.querySelectorAll('[data-day]');
+  const result = document.getElementById('hasil-jadwal');
+
+  function filterSchedule() {
+    const allDays = dayPicker.selectedIndex === 0;
+    let count = 0;
+    for (const entry of entries) {
+      entry.hidden = !allDays && entry.dataset.day !== dayPicker.value;
+      if (!entry.hidden) count++;
+    }
+
+    scheduleList.hidden = count === 0;
+    const period = allDays ? 'untuk semua hari' : 'hari ' + dayPicker.value;
+    result.textContent = count ? count + ' praktikum ' + period : 'Tidak ada praktikum ' + period + '.';
   }
-  document.getElementById('empty').hidden = [...entries].some(entry => !entry.hidden);
-});
+
+  dayPicker.addEventListener('change', filterSchedule);
+  filterSchedule();
+}
 
 function markSection() {
   const home = document.querySelector('.primary-nav a[href="index.html"]');

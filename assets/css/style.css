@@ -110,7 +110,8 @@ aside>h2{display:flex;align-items:center}
 
 .sessions article{display:grid;grid-template-columns:90px 135px 1fr 36px;align-items:center;gap:12px;padding:19px 24px}
 
-.sessions article+article,.info+.info{border-top:1px solid var(--line)}
+.sessions article:not([hidden])~article,.info+.info{border-top:1px solid var(--line)}
+.schedule-footer p{margin:12px 0 0;font-size:14px}
 
 .day{font-size:13px;padding:6px 9px;text-align:center;border-radius:7px;font-weight:800;color:#204bc6;background:#eaf0ff}
 

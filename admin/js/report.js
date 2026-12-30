@@ -1,11 +1,19 @@
-// Visualisasi laporan dashboard. 
-function renderReport() {
+// Rekap transaksi berdasarkan fasilitas yang dipilih.
+const facilityPicker = document.getElementById('report-facility');
+
+function renderStatusBars() {
+  const facility = facilityPicker.value;
+  const selected = facility ? orders.filter(order => order.fasilitas === facility) : orders;
   const bars = document.getElementById('status-bars');
-  if (!bars) return;
   bars.replaceChildren();
-  const max = Math.max(1, ...statuses.map((status) => orders.filter((order) => order.status === status).length));
-  statuses.forEach((status) => {
-    const count = orders.filter((order) => order.status === status).length;
+  const message = selected.length ? selected.length + ' peminjaman' : 'Belum ada peminjaman.';
+  setText('report-count', message);
+  if (!selected.length) return;
+
+  const counts = statuses.map(status => selected.filter(order => order.status === status).length);
+  const max = Math.max(1, ...counts);
+  statuses.forEach((status, index) => {
+    const count = counts[index];
     const wrapper = document.createElement('div');
     wrapper.className = 'report-bar';
     const heading = document.createElement('div');
@@ -17,6 +25,7 @@ function renderReport() {
     heading.append(label, value);
     const track = document.createElement('div');
     track.className = 'report-track';
+    track.setAttribute('aria-hidden', 'true');
     const fill = document.createElement('span');
     fill.className = 'report-fill';
     fill.style.setProperty('--bar-width', `${(count / max) * 100}%`);
@@ -24,27 +33,48 @@ function renderReport() {
     wrapper.append(heading, track);
     bars.append(wrapper);
   });
-  bars.setAttribute('aria-label', statuses.map((status) => `${status}: ${orders.filter((order) => order.status === status).length}`).join('; '));
-  const menuList = document.getElementById('facility-summary');
-  menuList.replaceChildren();
+}
+
+// Daftar frekuensi mencakup seluruh transaksi, termasuk yang telah dikembalikan.
+function renderReport() {
+  const list = document.getElementById('facility-summary');
+  list.replaceChildren();
   const counts = new Map();
-  orders.forEach((order) => counts.set(order.fasilitas, (counts.get(order.fasilitas) || 0) + 1));
+  orders.forEach(order => counts.set(order.fasilitas, (counts.get(order.fasilitas) || 0) + 1));
+
+  const previous = facilityPicker.value;
+  facilityPicker.replaceChildren(new Option('Semua fasilitas', ''));
+  facilityPicker.disabled = counts.size === 0;
   if (!counts.size) {
     const empty = document.createElement('li');
     empty.className = 'list-group-item text-secondary';
     empty.textContent = 'Belum ada data fasilitas.';
-    menuList.append(empty);
+    list.append(empty);
   }
-  [...counts.entries()].sort((a, b) => b[1] - a[1]).forEach(([name, count]) => {
+  const facilities = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+  facilities.forEach(([name, count]) => {
+    facilityPicker.append(new Option(name, name));
     const item = document.createElement('li');
     item.className = 'list-group-item d-flex justify-content-between gap-2 py-3';
     const label = document.createElement('span');
+    label.className = 'text-break';
     label.textContent = name;
     const value = document.createElement('strong');
-    value.textContent = `${count} kali`;
+    value.className = 'text-nowrap';
+    value.textContent = count + ' kali';
     item.append(label, value);
-    menuList.append(item);
+    list.append(item);
   });
+  if (counts.has(previous)) facilityPicker.value = previous;
+  renderStatusBars();
 }
+
+facilityPicker.addEventListener('change', renderStatusBars);
+window.addEventListener('storage', (event) => {
+  if (event.key !== STORAGE_KEY && event.key !== null) return;
+  if (event.storageArea !== window.localStorage) return;
+  orders = readOrders();
+  renderReport();
+});
 
 renderReport();

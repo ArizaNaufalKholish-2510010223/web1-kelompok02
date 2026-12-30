@@ -37,7 +37,7 @@ a:hover { color: var(--bs-link-hover-color); }
 .admin-brand small { align-self: end; margin-left: .5rem; margin-bottom: .25rem; padding: .15rem .3rem; border: 1px solid #ffffff77; border-radius: .15rem; font: 700 .52rem Arial, sans-serif; letter-spacing: .1em; }
 .admin-logo { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; margin-right: .45rem; border-radius: 50%; background: #224ddd; font: 1.3rem Arial, sans-serif; letter-spacing: 0; }
 .admin-notice { border-radius: 50%; background: #e5b66c; color: #122337; }
-.admin-toggler { border-color: #fff9; }
+.admin-toggler { border-color: #fff9; color: #fff; }
 .admin-toggler .navbar-toggler-icon { filter: invert(1); }
 .admin-layout { min-height: calc(100vh - 124px); }
 .admin-sidebar { background: #ffffff; border-right: 1px solid var(--admin-line); }

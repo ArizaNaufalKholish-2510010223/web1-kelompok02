@@ -4,6 +4,7 @@ function renderSummary() {
   setText('stat-total', orders.length);
   setText('stat-waiting', orders.filter((order) => order.status === 'Menunggu').length);
   setText('stat-process', orders.filter((order) => order.status === 'Disetujui').length);
+  setText('stat-active', orders.filter((order) => order.status === 'Dipinjam').length);
   setText('stat-done', orders.filter((order) => order.status === 'Dikembalikan').length);
   const list = document.getElementById('recent-list');
   list.replaceChildren();
@@ -37,3 +38,11 @@ function renderSummary() {
 }
 
 renderSummary();
+
+window.addEventListener('storage', (event) => {
+  if (event.key !== STORAGE_KEY && event.key !== null) return;
+  if (event.storageArea !== window.localStorage) return;
+
+  orders = readOrders();
+  renderSummary();
+});

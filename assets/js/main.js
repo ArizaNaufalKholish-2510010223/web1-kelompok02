@@ -3,22 +3,20 @@ const menuToggle = document.querySelector('.menu-toggle');
 const primaryNav = document.querySelector('.primary-nav');
 
 if (menuToggle && primaryNav) {
-  menuToggle.addEventListener('click', () => {
-    const isOpen = primaryNav.classList.toggle('is-open');
+  function setMenuOpen(isOpen) {
+    primaryNav.classList.toggle('is-open', isOpen);
     menuToggle.setAttribute('aria-expanded', String(isOpen));
     menuToggle.setAttribute('aria-label', isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+  }
+
+  menuToggle.addEventListener('click', () => {
+    setMenuOpen(!primaryNav.classList.contains('is-open'));
   });
   primaryNav.addEventListener('click', (event) => {
-    if (event.target.closest('a')) {
-      primaryNav.classList.remove('is-open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-    }
+    if (event.target.closest('a')) setMenuOpen(false);
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      primaryNav.classList.remove('is-open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-    }
+    if (event.key === 'Escape') setMenuOpen(false);
   });
 }
 

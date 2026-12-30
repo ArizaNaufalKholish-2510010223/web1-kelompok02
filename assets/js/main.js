@@ -27,6 +27,7 @@ if (dayPicker) {
   const scheduleList = document.getElementById('daftar-jadwal');
   const entries = scheduleList.querySelectorAll('[data-day]');
   const result = document.getElementById('hasil-jadwal');
+  const resetDay = document.getElementById('reset-hari');
 
   function filterSchedule() {
     const allDays = dayPicker.selectedIndex === 0;
@@ -37,11 +38,17 @@ if (dayPicker) {
     }
 
     scheduleList.hidden = count === 0;
+    resetDay.hidden = allDays;
     const period = allDays ? 'untuk semua hari' : 'hari ' + dayPicker.value;
     result.textContent = count ? count + ' praktikum ' + period : 'Tidak ada praktikum ' + period + '.';
   }
 
   dayPicker.addEventListener('change', filterSchedule);
+  resetDay.addEventListener('click', () => {
+    dayPicker.selectedIndex = 0;
+    filterSchedule();
+    dayPicker.focus();
+  });
   filterSchedule();
 }
 

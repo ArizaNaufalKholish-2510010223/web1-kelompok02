@@ -24,17 +24,19 @@ Buka [Beranda](http://127.0.0.1:8000/) atau [Ringkasan admin](http://127.0.0.1:8
 | Bagian | Situs publik | Dashboard |
 | --- | --- | --- |
 | A | [Beranda dan jadwal](index.html) | [Ringkasan](admin/index.html) |
-| B | `tentang.html` · Profil dan tata tertib | `admin/laporan.html` · Laporan |
+| B | [Profil dan tata tertib](tentang.html) | [Laporan peminjaman](admin/laporan.html) |
 | C | `kontak.html` · Permintaan peminjaman | `admin/data.html` · Peminjaman |
 | D | `fasilitas.html` · Ruang dan alat | `admin/fasilitas.html` · Inventaris |
 
-Pada pengujian 29 Desember 2026, cabang bagian A sudah memuat Beranda dan Ringkasan. Halaman B, C, dan D menunggu penggabungan melalui pull request masing-masing.
+Beranda, Profil Lab, Ringkasan dan Laporan sudah terhubung. Halaman C dan D menunggu penggabungan melalui pull request masing-masing.
 
-## Memeriksa Beranda dan Ringkasan
+## Memeriksa situs dan dashboard
 
 1. Di Beranda, pilih Selasa untuk melihat keadaan tanpa praktikum. Tekan **Tampilkan semua hari** untuk memulihkan tiga jadwal.
 2. Di bagian bawah Beranda, pilih **Dashboard admin**. Dengan data awal, total 9 peminjaman mencakup 2 yang berstatus **Dipinjam**.
-3. Setelah halaman Peminjaman terintegrasi, buka halaman itu dan Ringkasan pada dua tab dalam profil peramban yang sama. Gunakan alamat dan port yang sama pada kedua tab. Ubah satu status peminjaman lalu periksa kartu dan daftar terbaru di Ringkasan tanpa memuat ulang.
+3. Buka Profil Lab untuk melihat tata tertib, tabel praktikum, dan video penggunaan filter jadwal.
+4. Di Laporan, pilih **Laptop praktikum**. Pada data awal, satu transaksi berstatus Dipinjam dan satu Dikembalikan. Pilih **Semua fasilitas** untuk melihat sembilan transaksi kembali.
+5. Setelah halaman Peminjaman terintegrasi, buka halaman itu dan Ringkasan pada dua tab dalam profil peramban yang sama. Gunakan alamat dan port yang sama pada kedua tab. Ubah satu status peminjaman lalu periksa kartu dan daftar terbaru di Ringkasan tanpa memuat ulang.
 
 Lihat [logbook](docs/logbook.md) untuk hasil uji lokal. GitHub Pages masih mengembalikan HTTP 404 saat diperiksa pada 29 Desember 2026. Tautan situs dan video presentasi menyusul setelah publikasi.
 
@@ -48,6 +50,8 @@ Bootstrap 5.3 lokal untuk dashboard, lisensi MIT di admin/vendor/bootstrap-licen
 - [laptop](https://images.unsplash.com/photo-1496181133206-80ce9b88a853)
 - [meja](https://images.unsplash.com/photo-1497366754035-f200968a6e72)
 - [layar](https://images.unsplash.com/photo-1517694712202-14dd9538aa97)
+
+Video [panduan jadwal](assets/media/panduan-jadwal.webm) direkam dari Beranda LabIF lokal. Teks panduan tersedia di bawah video pada halaman Profil Lab.
 
 ## Versi LabIF
 

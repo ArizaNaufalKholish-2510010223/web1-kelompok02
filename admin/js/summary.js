@@ -4,6 +4,7 @@ function renderSummary() {
   setText('stat-total', orders.length);
   setText('stat-waiting', orders.filter((order) => order.status === 'Menunggu').length);
   setText('stat-process', orders.filter((order) => order.status === 'Disetujui').length);
+  setText('stat-active', orders.filter((order) => order.status === 'Dipinjam').length);
   setText('stat-done', orders.filter((order) => order.status === 'Dikembalikan').length);
   const list = document.getElementById('recent-list');
   list.replaceChildren();

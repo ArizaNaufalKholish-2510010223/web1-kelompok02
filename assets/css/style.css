@@ -1,10 +1,10 @@
 @font-face{font-family:Manrope;src:url('../manrope.ttf') format('truetype');font-weight:200 800;font-display:swap}
 
-:root{--ink:#101e3c;--blue:#2155e7;--muted:#52617b;--line:#dfe6f2;--soft:#edf3ff;--paper:#fff}
+:root{--ink:#101e3c;--blue:#2155e7;--muted:#52617b;--line:#dfe6f2;--soft:#edf3ff;--paper:#fff;--font-utama:Manrope,Arial,sans-serif}
 
 *{box-sizing:border-box}
 
-body{margin:0;color:var(--ink);font:500 16px/1.6 Manrope,Arial,sans-serif}
+body{margin:0;color:var(--ink);font:500 16px/1.6 var(--font-utama)}
 
 a{text-decoration:none;color:inherit}
 
@@ -158,6 +158,17 @@ main.shell{padding-block:60px 90px;min-height:78vh}
 
 #aturan{margin-top:45px}
 
+/* Panduan praktikum pada Profil Lab */
+.lab-guide{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start;margin-top:38px}
+.lab-guide video{width:100%;height:auto;display:block;background:var(--soft);border-radius:12px}
+.lab-guide figcaption{color:var(--muted);font-size:14px;margin-top:12px}
+.lab-guide table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+.lab-guide caption{text-align:left;font-size:20px;font-weight:800;margin-bottom:12px}
+.lab-guide th,.lab-guide td{padding:12px 8px;border-bottom:1px solid var(--line)}
+.lab-guide thead{background:var(--soft)}
+.lab-guide tr>*:nth-child(2){white-space:nowrap}
+.lab-guide a{color:var(--blue);text-decoration:underline}
+
 ol{padding-left:22px}
 
 li{padding:9px}
@@ -199,7 +210,7 @@ form input,form textarea,form select{display:block;width:100%;padding:9px;border
 .primary-nav{gap:18px}
 }
 
-@media(max-width:900px){.dashboard,.intro,#konten:has(form){grid-template-columns:1fr;gap:35px}
+@media(max-width:900px){.dashboard,.intro,.lab-guide,#konten:has(form){grid-template-columns:1fr;gap:35px}
 .tiles{grid-template-columns:1fr 1fr}
 .menu-toggle{display:flex;order:3;padding:10px}
 .borrow{margin-left:auto;margin-right:12px}

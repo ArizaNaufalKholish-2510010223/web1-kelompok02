@@ -38,3 +38,11 @@ function renderSummary() {
 }
 
 renderSummary();
+
+window.addEventListener('storage', (event) => {
+  if (event.key !== STORAGE_KEY && event.key !== null) return;
+  if (event.storageArea !== window.localStorage) return;
+
+  orders = readOrders();
+  renderSummary();
+});

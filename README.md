@@ -9,18 +9,34 @@ Tema 2, Laboratorium Komputer Prodi. Antarmuka fiktif untuk Pemrograman Web 1. F
 | C | Muhammad Shaufi | Kontak dan validasi • Peminjaman, pencarian, filter, tambah, hapus, pengembalian |
 | D | Muhammad Nabil Syahriza | Fasilitas dan filter • Inventaris, uji silang dan dokumentasi |
 
-## Peta halaman dan cara menjalankan
+## Menjalankan LabIF secara lokal
 
-Buka index.html di peramban atau jalankan python -m http.server 8000 dari folder proyek dan buka http://localhost:8000/. Dashboard dapat diakses melalui footer.
+Buka terminal di folder yang berisi `index.html` dan `admin/`. Jalankan server lokal dengan Python 3.
 
-| Halaman publik | Dashboard |
-|---|---|
-| index.html · Beranda dan jadwal | admin/index.html · Ringkasan |
-| tentang.html · Profil dan tata tertib | admin/laporan.html · Laporan |
-| kontak.html · Permintaan peminjaman | admin/data.html · Peminjaman |
-| fasilitas.html · Ruang dan alat | admin/fasilitas.html · Inventaris |
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
 
-Tautan GitHub Pages dan video presentasi diisi setelah publikasi. Halaman anggota tersedia setelah pull request masing-masing digabung.
+Buka [Beranda](http://127.0.0.1:8000/) atau [Ringkasan admin](http://127.0.0.1:8000/admin/). Di Windows, gunakan `py` jika Python terpasang melalui Python Launcher. Hentikan server dengan Ctrl+C.
+
+## Peta halaman
+
+| Bagian | Situs publik | Dashboard |
+| --- | --- | --- |
+| A | [Beranda dan jadwal](index.html) | [Ringkasan](admin/index.html) |
+| B | `tentang.html` · Profil dan tata tertib | `admin/laporan.html` · Laporan |
+| C | `kontak.html` · Permintaan peminjaman | `admin/data.html` · Peminjaman |
+| D | `fasilitas.html` · Ruang dan alat | `admin/fasilitas.html` · Inventaris |
+
+Pada pengujian 29 Desember 2026, cabang bagian A sudah memuat Beranda dan Ringkasan. Halaman B, C, dan D menunggu penggabungan melalui pull request masing-masing.
+
+## Memeriksa Beranda dan Ringkasan
+
+1. Di Beranda, pilih Selasa untuk melihat keadaan tanpa praktikum. Tekan **Tampilkan semua hari** untuk memulihkan tiga jadwal.
+2. Di bagian bawah Beranda, pilih **Dashboard admin**. Dengan data awal, total 9 peminjaman mencakup 2 yang berstatus **Dipinjam**.
+3. Setelah halaman Peminjaman terintegrasi, buka halaman itu dan Ringkasan pada dua tab dalam profil peramban yang sama. Gunakan alamat dan port yang sama pada kedua tab. Ubah satu status peminjaman lalu periksa kartu dan daftar terbaru di Ringkasan tanpa memuat ulang.
+
+Lihat [logbook](docs/logbook.md) untuk hasil uji lokal. GitHub Pages masih mengembalikan HTTP 404 saat diperiksa pada 29 Desember 2026. Tautan situs dan video presentasi menyusul setelah publikasi.
 
 ## Sumber
 

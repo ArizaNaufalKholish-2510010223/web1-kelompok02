@@ -1,0 +1,41 @@
+// Pencarian dan kategori fasilitas.
+const filterButtons = document.querySelectorAll('[data-filter]');
+const facilityCards = document.querySelectorAll('[data-category]');
+const catalogCount = document.querySelector('#menu-count');
+
+if (filterButtons.length && catalogCount) {
+  function filterCatalog(category) {
+    let visible = 0;
+    facilityCards.forEach((card) => {
+      const match = category === 'semua' || card.dataset.category === category;
+      card.hidden = !match;
+      if (match) visible += 1;
+    });
+    filterButtons.forEach((button) => {
+      const active = button.dataset.filter === category;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    catalogCount.textContent = `${visible} fasilitas ditampilkan`;
+  }
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => filterCatalog(button.dataset.filter));
+  });
+  filterCatalog('semua');
+}
+
+const targetRoom = new URLSearchParams(location.search).get('ruang');
+let conditions = {};
+try {
+  conditions = JSON.parse(localStorage.getItem('labif02-fasilitas-v1')) || {};
+} catch { /* Tampilkan status awal ketika penyimpanan tidak tersedia. */ }
+for (const card of facilityCards) {
+  const name = card.querySelector('h2').textContent;
+  const available = conditions[name] !== false;
+  card.querySelector('.available').textContent = available ? 'Tersedia' : 'Dalam perawatan';
+  if (!available) card.querySelector('.request').hidden = true;
+  if (name === targetRoom) {
+    card.classList.add('highlight');
+    card.scrollIntoView({block: 'center'});
+  }
+}

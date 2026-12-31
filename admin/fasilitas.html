@@ -23,10 +23,55 @@
   <div class="container-fluid"><div class="row admin-layout">
     <aside class="col-lg-2 offcanvas-lg offcanvas-start admin-sidebar" tabindex="-1" id="adminSidebar" aria-labelledby="sidebarTitle"><div class="offcanvas-header"><h2 class="offcanvas-title h5" id="sidebarTitle">Navigasi admin</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#adminSidebar" aria-label="Tutup menu samping"></button></div><div class="offcanvas-body"><nav class="nav flex-column w-100" aria-label="Navigasi samping dashboard"><span class="sidebar-label">NAVIGASI UTAMA</span><a class="nav-link " href="index.html"><span aria-hidden="true">⌂</span> Ringkasan</a><a class="nav-link " href="data.html"><span aria-hidden="true">▤</span> Peminjaman</a><a class="nav-link active" href="fasilitas.html" aria-current="page"><span aria-hidden="true">◫</span> Inventaris</a><a class="nav-link " href="laporan.html"><span aria-hidden="true">▥</span> Laporan</a><span class="sidebar-label sidebar-label-lower">WEBSITE</span><a class="nav-link" href="../index.html"><span aria-hidden="true">↗</span> Lihat situs publik</a></nav></div></aside>
     <main class="col-lg-10 admin-main" id="admin-main"><div class="container-fluid px-0">
-<div class="page-heading d-flex flex-wrap align-items-end justify-content-between gap-3"><div><p class="kicker mb-2">DASHBOARD / INVENTARIS</p><h1 class="display-6 fw-semibold mb-2">Inventaris lab</h1><p class="text-secondary mb-0">Tandai fasilitas yang tersedia untuk layanan hari ini.</p></div><a class="btn btn-outline-primary" href="../fasilitas.html">Lihat fasilitas ↗</a></div>
-<div class="row g-4"><div class="col-xl-8"><section class="card" aria-labelledby="availability-title"><div class="card-header"><p class="kicker mb-1">FASILITAS LAB</p><h2 class="h5 mb-0" id="availability-title">Status ketersediaan</h2></div><div class="card-body pb-0"><p class="results-count" id="availability-count" aria-live="polite">Memuat fasilitas…</p></div><div class="table-responsive"><table class="table align-middle mb-0"><caption class="visually-hidden">Status ketersediaan lima fasilitas fiktif Lab Informatika</caption><thead><tr><th scope="col">Fasilitas</th><th scope="col">Kategori</th><th scope="col">Kapasitas</th><th scope="col">Status</th><th scope="col">Aksi</th></tr></thead><tbody id="availability-rows"></tbody></table></div><div class="card-footer small text-secondary">Perubahan tersimpan hanya di peramban ini jika localStorage tersedia.</div></section></div><div class="col-xl-4"><section class="card h-100"><div class="card-header"><p class="kicker mb-1">PANDUAN</p><h2 class="h5 mb-0">Perbarui dengan sekali klik</h2></div><div class="card-body"><p>Gunakan tombol Ubah status pada setiap baris. Label dan warna status akan berubah langsung tanpa memuat ulang halaman.</p><p class="text-secondary mb-0">Ini simulasi dashboard; ketersediaan tidak terhubung ke inventaris fisik.</p></div></section></div></div></div></main>
+<div class="page-heading d-flex flex-wrap align-items-end justify-content-between gap-3"><div><p class="kicker mb-2">DASHBOARD / INVENTARIS</p><h1 class="display-6 fw-semibold mb-2">Inventaris lab</h1><p class="text-secondary mb-0">Periksa stok yang tersisa sebelum menjadwalkan perawatan.</p></div><a class="btn btn-outline-primary" href="../fasilitas.html">Lihat fasilitas ↗</a></div>
+
+      <section class="card" aria-labelledby="availability-title">
+        <div class="card-header d-flex flex-wrap gap-3 align-items-end justify-content-between">
+          <div>
+            <p class="kicker mb-1">Fasilitas lab</p>
+            <h2 class="h5 mb-2" id="availability-title">Ketersediaan ruang dan alat</h2>
+            <p class="results-count" id="availability-count" aria-live="polite"></p>
+          </div>
+          <div>
+            <label class="form-label small fw-semibold" for="filter-kondisi">Kondisi fasilitas</label>
+            <select class="form-select" id="filter-kondisi">
+              <option value="">Semua kondisi</option>
+              <option value="ready">Siap dipinjam</option>
+              <option value="full">Terpakai penuh</option>
+              <option value="repair">Dalam perawatan</option>
+            </select>
+          </div>
+        </div>
+        <p role="alert" id="simpan-gagal" class="alert alert-danger m-3" hidden></p>
+        <p class="d-lg-none small text-secondary mx-3 mt-2 mb-2">Geser tabel ke samping untuk melihat semua kolom dan tombol aksi.</p>
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Inventaris lab">
+          <table class="table table-hover align-middle mb-0">
+            <caption class="visually-hidden">Kapasitas, peminjaman aktif, sisa unit dan kondisi fasilitas Lab Informatika</caption>
+            <thead>
+              <tr>
+                <th scope="col">Fasilitas</th>
+                <th scope="col">Kapasitas</th>
+                <th scope="col">Dipinjam</th>
+                <th scope="col">Tersedia</th>
+                <th scope="col">Kondisi</th>
+                <th scope="col">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="availability-rows"></tbody>
+          </table>
+        </div>
+        <div class="card-footer small text-secondary">
+          Satu ruang dihitung sebagai satu unit. Hanya status Dipinjam yang mengurangi stok.
+          Selama perawatan, petugas masih bisa mencatat pengembalian.
+          <a class="d-inline-block" href="data.html?status=Dipinjam">Lihat peminjaman aktif →</a>
+        </div>
+      </section>
+    </div></main>
   </div></div>
   <footer class="admin-footer"><span>Lab Informatika · Dashboard simulasi</span><span>Semua data bersifat fiktif</span></footer>
-  <div class="toast-container position-fixed bottom-0 end-0 p-3"><div class="toast" id="success-toast" role="status" aria-live="polite" aria-atomic="true"><div class="toast-header"><strong class="me-auto">Lab Informatika</strong><button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Tutup notifikasi"></button></div><div class="toast-body" id="toast-message"></div></div></div>
+  <div class="toast-container position-fixed top-0 start-50 translate-middle-x p-2 mw-100"><div class="toast text-bg-dark pe-none" data-bs-delay="3500" id="success-toast" role="status" aria-live="polite" aria-atomic="true"><div class="d-flex align-items-center">
+    <div class="toast-body flex-grow-1" id="toast-message"></div>
+    <button type="button" class="btn-close btn-close-white pe-auto me-3" data-bs-dismiss="toast" aria-label="Tutup notifikasi"></button>
+  </div></div></div>
 </body>
 </html>

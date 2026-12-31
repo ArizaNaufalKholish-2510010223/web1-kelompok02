@@ -7,69 +7,105 @@
   <title>Fasilitas | Lab Informatika</title>
   <link rel="icon" href="assets/img/favicon.svg">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/main.js" defer>
-</script>
-  <script src="assets/js/fasilitas.js" defer>
-</script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/fasilitas.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#konten">Lewati ke konten</a>
   <header class="site-header"><div class="shell header-inner"><a class="brand" href="index.html"><span class="symbol">&lt;/&gt;</span>Lab<span>IF</span></a><button type="button" class="menu-toggle" aria-controls="nav" aria-expanded="false" aria-label="Buka menu navigasi"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><nav class="primary-nav" id="nav" aria-label="Navigasi utama"><a href="index.html">Beranda</a><a href="tentang.html">Profil Lab</a><a href="fasilitas.html" aria-current="page">Fasilitas</a><a href="index.html#jadwal">Jadwal</a><a href="kontak.html">Kontak</a></nav><a class="action borrow" href="kontak.html#contact-form"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg>Pinjam Fasilitas</a></div></header>
-<main class="shell" id="konten">
-    <p class="eyebrow">Inventaris laboratorium</p><h1>Ruang dan alat</h1>
-<div class="filters">
-<button data-filter="semua">Semua</button>
-<button data-filter="ruang">Ruang</button>
-<button data-filter="alat">Alat</button>
-</div>
-<p id="menu-count" aria-live="polite">
-</p>
-<div class="tiles">
-<article data-category="ruang">
-<figure>
-<img src="assets/img/kode.webp" alt="Kode program di monitor" width="1000" height="668">
-<figcaption>
-<h2>Lab Pemrograman</h2>
-</figcaption>
-</figure>
-<p>30 komputer untuk praktikum web dan basis data.</p>
-<p class="available"></p><a class="request" href="kontak.html?item=Lab%20Pemrograman#contact-form">Ajukan peminjaman ↗</a></article>
-<article data-category="ruang">
-<figure>
-<img src="assets/img/jaringan.webp" alt="Deretan rak server" width="1000" height="561">
-<figcaption>
-<h2>Lab Jaringan</h2>
-</figcaption>
-</figure>
-<p>24 tempat untuk latihan konfigurasi dan perakitan jaringan.</p>
-<p class="available"></p><a class="request" href="kontak.html?item=Lab%20Jaringan#contact-form">Ajukan peminjaman ↗</a></article>
-<article data-category="ruang">
-<figure>
-<img src="assets/img/meja.webp" alt="Meja kerja di ruang terbuka" width="1000" height="668">
-<figcaption>
-<h2>Ruang Diskusi</h2>
-</figcaption>
-</figure>
-<p>8 kursi untuk diskusi proyek dan presentasi.</p>
-<p class="available"></p><a class="request" href="kontak.html?item=Ruang%20Diskusi#contact-form">Ajukan peminjaman ↗</a></article>
-<article data-category="alat">
-<figure>
-<img src="assets/img/laptop.webp" alt="Laptop di atas meja" width="1000" height="667">
-<figcaption>
-<h2>Laptop praktikum</h2>
-</figcaption>
-</figure>
-<p>12 unit untuk praktikum di dalam gedung.</p>
-<p class="available"></p><a class="request" href="kontak.html?item=Laptop%20praktikum#contact-form">Ajukan peminjaman ↗</a></article>
-<article data-category="alat">
-<figure>
-<img src="assets/img/layar.webp" alt="Layar laptop dengan editor kode" width="1000" height="667">
-<figcaption>
-<h2>Monitor eksternal</h2>
-</figcaption>
-</figure>
-<p>6 unit untuk demonstrasi dan pengujian tampilan.</p>
-<p class="available"></p><a class="request" href="kontak.html?item=Monitor%20eksternal#contact-form">Ajukan peminjaman ↗</a></article>
-</div>
+  <main class="shell" id="konten">
+    <p class="eyebrow"><i></i>Inventaris laboratorium</p>
+    <h1>Ruang dan alat</h1>
+    <div class="catalog-tools">
+      <div class="filters" role="group" aria-label="Kategori fasilitas">
+        <button type="button" data-filter="semua" aria-pressed="true">Semua</button>
+        <button type="button" data-filter="ruang" aria-pressed="false">Ruang</button>
+        <button type="button" data-filter="alat" aria-pressed="false">Alat</button>
+      </div>
+      <label for="cari-fasilitas">Cari fasilitas
+        <input id="cari-fasilitas" type="search" size="17" placeholder="Nama ruang atau alat" aria-controls="daftar-fasilitas">
+      </label>
+    </div>
+    <div class="catalog-results">
+      <p id="menu-count" aria-live="polite"></p>
+      <button type="button" id="reset-katalog" hidden>Hapus filter</button>
+    </div>
+    <div class="tiles" id="daftar-fasilitas">
+      <article data-category="ruang">
+        <figure>
+          <img src="assets/img/kode.webp" alt="Kode program di monitor" width="1000" height="668">
+          <figcaption><h2>Lab Pemrograman</h2></figcaption>
+        </figure>
+        <p>30 komputer untuk praktikum web dan basis data.</p>
+        <details>
+          <summary>Panduan penggunaan</summary>
+          <p>Gunakan akun praktikum dan keluar dari akun sebelum meninggalkan komputer.</p>
+        </details>
+        <div class="facility-actions">
+          <p class="available"></p>
+          <a class="request" href="kontak.html?item=Lab%20Pemrograman#contact-form" aria-label="Ajukan peminjaman Lab Pemrograman">Ajukan peminjaman →</a>
+        </div>
+      </article>
+      <article data-category="ruang">
+        <figure>
+          <img src="assets/img/jaringan.webp" alt="Deretan rak server" width="1000" height="561">
+          <figcaption><h2>Lab Jaringan</h2></figcaption>
+        </figure>
+        <p>24 tempat untuk latihan konfigurasi jaringan.</p>
+        <details>
+          <summary>Panduan penggunaan</summary>
+          <p>Minta izin asisten sebelum mengubah pengaturan jaringan.</p>
+        </details>
+        <div class="facility-actions">
+          <p class="available"></p>
+          <a class="request" href="kontak.html?item=Lab%20Jaringan#contact-form" aria-label="Ajukan peminjaman Lab Jaringan">Ajukan peminjaman →</a>
+        </div>
+      </article>
+      <article data-category="ruang">
+        <figure>
+          <img src="assets/img/meja.webp" alt="Meja kerja di ruang terbuka" width="1000" height="668">
+          <figcaption><h2>Ruang Diskusi</h2></figcaption>
+        </figure>
+        <p>8 kursi untuk diskusi proyek dan presentasi.</p>
+        <details>
+          <summary>Panduan penggunaan</summary>
+          <p>Siapkan daftar peserta sebelum memesan ruang.</p>
+        </details>
+        <div class="facility-actions">
+          <p class="available"></p>
+          <a class="request" href="kontak.html?item=Ruang%20Diskusi#contact-form" aria-label="Ajukan peminjaman Ruang Diskusi">Ajukan peminjaman →</a>
+        </div>
+      </article>
+      <article data-category="alat">
+        <figure>
+          <img src="assets/img/laptop.webp" alt="Laptop di atas meja" width="1000" height="667">
+          <figcaption><h2>Laptop praktikum</h2></figcaption>
+        </figure>
+        <p>12 unit untuk praktikum di dalam gedung.</p>
+        <details>
+          <summary>Panduan penggunaan</summary>
+          <p>Periksa adaptor saat mengambil dan mengembalikan laptop.</p>
+        </details>
+        <div class="facility-actions">
+          <p class="available"></p>
+          <a class="request" href="kontak.html?item=Laptop%20praktikum#contact-form" aria-label="Ajukan peminjaman Laptop praktikum">Ajukan peminjaman →</a>
+        </div>
+      </article>
+      <article data-category="alat">
+        <figure>
+          <img src="assets/img/layar.webp" alt="Layar laptop dengan editor kode" width="1000" height="667">
+          <figcaption><h2>Monitor eksternal</h2></figcaption>
+        </figure>
+        <p>6 unit untuk demonstrasi dan uji tampilan.</p>
+        <details>
+          <summary>Panduan penggunaan</summary>
+          <p>Pastikan jenis kabel sesuai dengan port laptop.</p>
+        </details>
+        <div class="facility-actions">
+          <p class="available"></p>
+          <a class="request" href="kontak.html?item=Monitor%20eksternal#contact-form" aria-label="Ajukan peminjaman Monitor eksternal">Ajukan peminjaman →</a>
+        </div>
+      </article>
+    </div>
   </main>
   <footer><div class="shell"><a class="brand" href="index.html"><span class="symbol">&lt;/&gt;</span>Lab<span>IF</span></a><span>Laboratorium Komputer Prodi Informatika</span><a href="admin/index.html">Dashboard admin ↗</a></div></footer></body></html>

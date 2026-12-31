@@ -48,9 +48,25 @@ sortUnits.addEventListener('click', () => {
   renderDetails(selectedOrders());
 });
 
+// Simpan hanya pilihan laporan di URL, tanpa data pribadi peminjam.
+function rememberView() {
+  const url = new URL(location.href);
+  if (facilityPicker.value) url.searchParams.set('fasilitas', facilityPicker.value);
+  else url.searchParams.delete('fasilitas');
+  if (unitMode.checked) url.searchParams.set('satuan', 'unit');
+  else url.searchParams.delete('satuan');
+  if (url.href === location.href) return;
+  try {
+    history.replaceState(history.state, '', url);
+  } catch {
+    // Jika perubahan URL dibatasi, pilihan tetap bekerja pada halaman ini.
+  }
+}
+
 function renderStatusBars() {
   const selected = selectedOrders();
   renderDetails(selected);
+  rememberView();
   for (const button of document.querySelectorAll('#facility-summary button')) {
     const active = button.value === facilityPicker.value;
     button.setAttribute('aria-pressed', String(active));
@@ -89,14 +105,13 @@ function renderStatusBars() {
 }
 
 // Daftar frekuensi mencakup seluruh transaksi, termasuk yang telah dikembalikan.
-function renderReport() {
+function renderReport(previous = facilityPicker.value) {
   const list = document.getElementById('facility-summary');
   const focused = list.contains(document.activeElement) ? document.activeElement.value : null;
   list.replaceChildren();
   const counts = new Map();
   orders.forEach(order => counts.set(order.fasilitas, (counts.get(order.fasilitas) || 0) + 1));
 
-  const previous = facilityPicker.value;
   facilityPicker.replaceChildren(new Option('Semua fasilitas', ''));
   facilityPicker.disabled = counts.size === 0;
   if (!counts.size) {
@@ -146,11 +161,23 @@ document.getElementById('all-facilities').addEventListener('click', () => {
 
 document.getElementById('report-mode').addEventListener('change', renderStatusBars);
 facilityPicker.addEventListener('change', renderStatusBars);
-window.addEventListener('storage', (event) => {
+function restoreReport() {
+  const query = new URLSearchParams(location.search);
+  unitMode.checked = query.get('satuan') === 'unit';
+  document.getElementById('by-order').checked = !unitMode.checked;
+  orders = readOrders();
+  renderReport(query.get('fasilitas') || '');
+}
+
+window.addEventListener('storage', event => {
   if (event.key !== STORAGE_KEY && event.key !== null) return;
   if (event.storageArea !== window.localStorage) return;
   orders = readOrders();
   renderReport();
 });
+window.addEventListener('pageshow', event => {
+  if (event.persisted) restoreReport();
+});
+window.addEventListener('popstate', restoreReport);
 
-renderReport();
+restoreReport();

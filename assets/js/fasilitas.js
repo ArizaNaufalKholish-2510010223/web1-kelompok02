@@ -4,10 +4,16 @@ const facilityCards = document.querySelectorAll('[data-category]');
 const catalogCount = document.querySelector('#menu-count');
 
 if (filterButtons.length && catalogCount) {
+  const searchField = document.getElementById('cari-fasilitas');
+  let activeCategory = 'semua';
+  searchField.addEventListener('input', () => filterCatalog(activeCategory));
   function filterCatalog(category) {
+    activeCategory = category;
+    const query = searchField.value.trim().replace(/\s+/g, ' ').toLocaleLowerCase('id');
     let visible = 0;
     facilityCards.forEach((card) => {
-      const match = category === 'semua' || card.dataset.category === category;
+      const correctType = category === 'semua' || card.dataset.category === category;
+      const match = correctType && card.querySelector('h2').textContent.toLowerCase().includes(query);
       card.hidden = !match;
       if (match) visible += 1;
     });
@@ -16,7 +22,7 @@ if (filterButtons.length && catalogCount) {
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', String(active));
     });
-    catalogCount.textContent = `${visible} fasilitas ditampilkan`;
+    catalogCount.textContent = `${visible} dari ${facilityCards.length} fasilitas ditampilkan`;
   }
   filterButtons.forEach((button) => {
     button.addEventListener('click', () => filterCatalog(button.dataset.filter));

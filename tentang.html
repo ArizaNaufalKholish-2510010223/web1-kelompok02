@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/img/favicon.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/main.js" defer></script>
-
+  <script src="assets/js/profil.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#konten">Lewati ke konten</a>
@@ -16,12 +16,16 @@
   <main class="shell" id="konten">
     <section class="intro">
       <div>
-        <p class="label">Profil Lab</p>
+        <p class="eyebrow"><i></i>Profil Lab</p>
         <h1>Ruang belajar bersama</h1>
         <p>Laboratorium Komputer Prodi Informatika mendukung praktikum pengembangan aplikasi,
           konfigurasi jaringan, dan diskusi proyek mahasiswa di Gedung B, lantai 2.</p>
         <p>Lab buka Senin–Jumat, pukul 08.00–16.00 WITA. Saat ada praktikum,
           peserta kelas mendapat prioritas penggunaan ruang.</p>
+        <div class="actions" id="layanan" hidden>
+          <strong class="day" id="status-lab"></strong>
+          <span class="time" id="jam-lab"></span>
+        </div>
       </div>
       <img src="assets/img/lab.webp" width="1000" height="708"
            alt="Laptop terbuka dengan cahaya layar pada papan ketik">

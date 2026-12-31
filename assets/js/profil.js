@@ -61,9 +61,40 @@ function saringJadwal() {
     if (!baris.hidden) jumlah++;
   }
   document.getElementById('jumlah-praktikum').textContent = jumlah + ' sesi per minggu (WITA)';
+  perbaruiAgenda();
+}
+
+function menitSejakTengahMalam(waktu) {
+  const [jam, menit] = waktu.dateTime.split(':').map(Number);
+  return jam * 60 + menit;
+}
+
+// Hitung jarak ke awal sesi. Sesi yang sudah selesai berulang minggu depan.
+function perbaruiAgenda() {
+  const { hari, menit } = waktuLab();
+  const agenda = document.getElementById('agenda-lab');
+  let terdekat = Infinity;
+  let pesan = '';
+  for (const baris of jadwal) {
+    if (baris.hidden) continue;
+    const [mulai, selesai] = [...baris.querySelectorAll('time')].map(menitSejakTengahMalam);
+    let hariLagi = (Number(baris.dataset.hari) - hari + 7) % 7;
+    if (hariLagi === 0 && menit >= selesai) hariLagi = 7;
+    const jarak = hariLagi * 1440 + mulai - menit;
+    if (jarak >= terdekat) continue;
+    terdekat = jarak;
+    const mataKuliah = baris.cells[2].firstChild.textContent;
+    const hariSesi = baris.cells[0].textContent;
+    const kapan = hariLagi === 0 ? 'hari ini' : hariSesi + (hariLagi === 7 ? ' depan' : '');
+    const awalan = jarak <= 0 ? 'Sedang berlangsung' : 'Berikutnya';
+    pesan = awalan + ' · ' + mataKuliah + ', ' + kapan + ' ' + baris.cells[1].textContent + ' WITA.';
+  }
+  if (agenda.textContent !== pesan) agenda.textContent = pesan;
 }
 
 document.getElementById('kontrol-ruang').hidden = false;
 ruangPraktikum.addEventListener('change', saringJadwal);
 window.addEventListener('pageshow', saringJadwal);
 saringJadwal();
+
+window.setInterval(perbaruiAgenda, 30000);

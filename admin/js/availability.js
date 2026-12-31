@@ -37,6 +37,7 @@ const colors = { ready: 'status-ready', full: 'status-process', repair: 'status-
 let conditions = inventoryConditions();
 
 function renderAvailability() {
+  const focusedIndex = document.activeElement.dataset.index;
   inventoryRows.replaceChildren();
   inventoryItems.forEach((item, index) => {
     const { borrowed, remaining } = inventoryStock(item);
@@ -75,6 +76,16 @@ function renderAvailability() {
     empty.textContent = 'Tidak ada fasilitas dengan kondisi ini. Coba pilih Semua kondisi.';
   }
   setText('availability-count', count + ' dari ' + inventoryItems.length + ' fasilitas ditampilkan');
+  if (focusedIndex !== undefined) {
+    const next = inventoryRows.querySelector('[data-index="' + focusedIndex + '"]');
+    (next || conditionFilter).focus();
+  }
+}
+
+function refreshInventory() {
+  conditions = inventoryConditions();
+  orders = readOrders();
+  renderAvailability();
 }
 
 inventoryRows.addEventListener('click', event => {
@@ -83,6 +94,11 @@ inventoryRows.addEventListener('click', event => {
   const item = inventoryItems[Number(button.dataset.index)];
   const wasInService = conditions[item.name] !== false;
   const current = inventoryConditions();
+  if (wasInService !== (current[item.name] !== false)) {
+    refreshInventory();
+    showToast('Kondisi sudah berubah di tab lain. Periksa kembali sebelum melanjutkan.');
+    return;
+  }
   orders = readOrders();
   const { borrowed } = inventoryStock(item);
   if (wasInService && borrowed) {
@@ -104,4 +120,10 @@ inventoryRows.addEventListener('click', event => {
 });
 
 conditionFilter.addEventListener('change', renderAvailability);
+window.addEventListener('storage', event => {
+  if ([STORAGE_KEY, inventoryKey, null].includes(event.key)) refreshInventory();
+});
+window.addEventListener('pageshow', event => {
+  if (event.persisted) refreshInventory();
+});
 renderAvailability();

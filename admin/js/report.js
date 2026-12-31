@@ -17,8 +17,40 @@ function totalsByStatus(selected) {
   return { counts, total, label: unitMode.checked ? 'unit' : 'transaksi' };
 }
 
+let sortDirection = 0;
+const sortUnits = document.getElementById('sort-units');
+
+function renderDetails(selected) {
+  const rows = document.getElementById('report-rows');
+  const sorted = [...selected];
+  if (sortDirection) sorted.sort((a, b) => sortDirection * (a.qty - b.qty));
+  rows.replaceChildren();
+  setText('detail-count', sorted.length + ' transaksi');
+  for (const order of sorted) {
+    const row = rows.insertRow();
+    makeCell(row, 'th', order.code);
+    makeCell(row, 'td', order.fasilitas);
+    makeCell(row, 'td', order.status);
+    makeCell(row, 'td', String(order.qty));
+  }
+  if (!sorted.length) {
+    const empty = makeCell(rows.insertRow(), 'td', 'Belum ada transaksi untuk ditampilkan.');
+    empty.colSpan = 4;
+    empty.className = 'py-4 text-center text-secondary';
+  }
+}
+
+sortUnits.addEventListener('click', () => {
+  sortDirection = sortDirection === 1 ? -1 : 1;
+  const direction = sortDirection === 1 ? 'ascending' : 'descending';
+  document.getElementById('unit-column').setAttribute('aria-sort', direction);
+  sortUnits.textContent = sortDirection === 1 ? 'Unit ↑' : 'Unit ↓';
+  renderDetails(selectedOrders());
+});
+
 function renderStatusBars() {
   const selected = selectedOrders();
+  renderDetails(selected);
   for (const button of document.querySelectorAll('#facility-summary button')) {
     const active = button.value === facilityPicker.value;
     button.setAttribute('aria-pressed', String(active));
@@ -82,7 +114,7 @@ function renderReport() {
     button.type = 'button';
     button.value = name;
     button.className = 'list-group-item list-group-item-action border-0 d-flex justify-content-between gap-2 py-3';
-    button.setAttribute('aria-controls', 'status-bars');
+    button.setAttribute('aria-controls', 'status-bars report-rows');
     const label = document.createElement('span');
     label.className = 'text-break';
     label.textContent = name;

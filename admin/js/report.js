@@ -11,7 +11,7 @@ function renderStatusBars() {
   if (!selected.length) return;
 
   const counts = statuses.map(status => selected.filter(order => order.status === status).length);
-  const max = Math.max(1, ...counts);
+  const total = selected.length;
   statuses.forEach((status, index) => {
     const count = counts[index];
     const wrapper = document.createElement('div');
@@ -21,14 +21,16 @@ function renderStatusBars() {
     const label = document.createElement('span');
     label.textContent = status;
     const value = document.createElement('span');
-    value.textContent = `${count} peminjaman`;
+    const percent = count * 100 / total;
+    const share = percent.toLocaleString('id-ID', { maximumFractionDigits: 1 });
+    value.textContent = count + ' · ' + share + '%';
     heading.append(label, value);
     const track = document.createElement('div');
     track.className = 'report-track';
     track.setAttribute('aria-hidden', 'true');
     const fill = document.createElement('span');
     fill.className = 'report-fill';
-    fill.style.setProperty('--bar-width', `${(count / max) * 100}%`);
+    fill.style.setProperty('--bar-width', percent + '%');
     track.append(fill);
     wrapper.append(heading, track);
     bars.append(wrapper);

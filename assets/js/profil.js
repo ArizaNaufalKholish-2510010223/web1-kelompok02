@@ -24,3 +24,25 @@ function perbaruiLayanan() {
 perbaruiLayanan();
 window.addEventListener('pageshow', perbaruiLayanan);
 window.setInterval(perbaruiLayanan, 30000);
+
+const daftarAturan = document.getElementById('daftar-aturan');
+const langkah = [...daftarAturan.querySelectorAll('input')];
+const ulangi = document.getElementById('reset-aturan');
+
+function hitungLangkah() {
+  const jumlah = langkah.filter(kotak => kotak.checked).length;
+  document.getElementById('progres-aturan').textContent = jumlah === langkah.length
+    ? 'Semua langkah selesai.'
+    : jumlah + ' dari ' + langkah.length + ' langkah selesai';
+  ulangi.hidden = jumlah === 0;
+}
+
+daftarAturan.addEventListener('change', hitungLangkah);
+ulangi.addEventListener('click', () => {
+  langkah.forEach(kotak => { kotak.checked = false; });
+  hitungLangkah();
+  langkah[0].focus();
+});
+document.getElementById('kontrol-aturan').hidden = false;
+window.addEventListener('pageshow', hitungLangkah);
+hitungLangkah();

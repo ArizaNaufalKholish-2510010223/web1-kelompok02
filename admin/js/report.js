@@ -1,17 +1,30 @@
 // Rekap transaksi berdasarkan fasilitas yang dipilih.
 const facilityPicker = document.getElementById('report-facility');
 
-function renderStatusBars() {
+const unitMode = document.getElementById('by-unit');
+
+function selectedOrders() {
   const facility = facilityPicker.value;
-  const selected = facility ? orders.filter(order => order.fasilitas === facility) : orders;
+  return facility ? orders.filter(order => order.fasilitas === facility) : orders;
+}
+
+function totalsByStatus(selected) {
+  const counts = statuses.map(status => {
+    const group = selected.filter(order => order.status === status);
+    return unitMode.checked ? group.reduce((sum, order) => sum + order.qty, 0) : group.length;
+  });
+  const total = counts.reduce((sum, count) => sum + count, 0);
+  return { counts, total, label: unitMode.checked ? 'unit' : 'transaksi' };
+}
+
+function renderStatusBars() {
+  const selected = selectedOrders();
+  const { counts, total, label: metric } = totalsByStatus(selected);
   const bars = document.getElementById('status-bars');
   bars.replaceChildren();
-  const message = selected.length ? selected.length + ' peminjaman' : 'Belum ada peminjaman.';
-  setText('report-count', message);
-  if (!selected.length) return;
+  setText('report-count', total > 0 ? total + ' ' + metric + ' dalam pilihan ini' : 'Belum ada peminjaman.');
+  if (total <= 0) return;
 
-  const counts = statuses.map(status => selected.filter(order => order.status === status).length);
-  const total = selected.length;
   statuses.forEach((status, index) => {
     const count = counts[index];
     const wrapper = document.createElement('div');
@@ -71,6 +84,7 @@ function renderReport() {
   renderStatusBars();
 }
 
+document.getElementById('report-mode').addEventListener('change', renderStatusBars);
 facilityPicker.addEventListener('change', renderStatusBars);
 window.addEventListener('storage', (event) => {
   if (event.key !== STORAGE_KEY && event.key !== null) return;

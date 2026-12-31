@@ -191,11 +191,43 @@ body.addEventListener('change', event => {
   showToast(`Status ${order.code} diubah menjadi ${order.status}.`);
 });
 
+let problemField = null;
+
+function clearProblem() {
+  if (problemField) problemField.removeAttribute('aria-invalid');
+  problemField = null;
+  addAlert.hidden = true;
+  addAlert.textContent = '';
+}
+
 function showProblem(field, message) {
+  clearProblem();
+  problemField = field;
+  field.setAttribute('aria-invalid', 'true');
   addAlert.textContent = message;
   addAlert.hidden = false;
   field.focus();
 }
+
+function duplicateCodeMessage(code) {
+  const duplicate = orders.some(order => order.code.toUpperCase() === code);
+  return duplicate ? 'Kode ' + code + ' sudah ada. Gunakan kode lain.' : '';
+}
+
+// Pertahankan peringatan saat pengguna mengedit kolom lain.
+addForm.addEventListener('input', event => {
+  if (event.target !== problemField) return;
+  if (problemField === codeInput) {
+    const message = codeInput.validity.valid
+      ? duplicateCodeMessage(codeInput.value.trim().toUpperCase())
+      : 'Gunakan PJM- diikuti 3 sampai 5 angka.';
+    if (message) {
+      addAlert.textContent = message;
+      return;
+    }
+  }
+  clearProblem();
+});
 
 facilityPicker.addEventListener('change', showStock);
 addModal.addEventListener('shown.bs.modal', () => {
@@ -204,7 +236,7 @@ addModal.addEventListener('shown.bs.modal', () => {
 });
 addModal.addEventListener('hidden.bs.modal', () => {
   addForm.reset();
-  addAlert.hidden = true;
+  clearProblem();
   showStock();
 });
 
@@ -216,9 +248,8 @@ addForm.addEventListener('submit', event => {
   if (name.length < 2) return showProblem(nameInput, 'Nama peminjam minimal dua karakter.');
   refreshOrders();
   const code = codeInput.value.trim().toUpperCase();
-  if (orders.some(order => order.code.toUpperCase() === code)) {
-    return showProblem(codeInput, 'Kode ' + code + ' sudah ada. Gunakan kode lain.');
-  }
+  const duplicate = duplicateCodeMessage(code);
+  if (duplicate) return showProblem(codeInput, duplicate);
   const item = labFacilities.find(item => item.name === facilityPicker.value);
   const qty = quantity.valueAsNumber;
   const status = newStatus.value;

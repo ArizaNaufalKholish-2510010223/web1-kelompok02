@@ -41,16 +41,30 @@ if (filterButtons.length && catalogCount) {
 }
 
 const targetRoom = new URLSearchParams(location.search).get('ruang');
-let conditions = {};
-try {
-  conditions = JSON.parse(localStorage.getItem('labif02-fasilitas-v1')) || {};
-} catch { /* Tampilkan status awal ketika penyimpanan tidak tersedia. */ }
+function refreshCatalog() {
+  let conditions = {};
+  try {
+    conditions = JSON.parse(localStorage.getItem('labif02-fasilitas-v1')) || {};
+  } catch { /* Tetap gunakan kondisi awal jika data lokal rusak. */ }
+  for (const card of facilityCards) {
+    const name = card.querySelector('h2').textContent;
+    const available = conditions[name] !== false;
+    const status = card.querySelector('.available');
+    status.textContent = available ? 'Menerima pengajuan' : 'Dalam perawatan';
+    status.classList.toggle('maintenance', !available);
+    const link = card.querySelector('.request');
+    if (!available && document.activeElement === link) card.querySelector('summary').focus();
+    link.hidden = !available;
+  }
+}
+
+refreshCatalog();
+window.addEventListener('storage', event => {
+  if (event.key === 'labif02-fasilitas-v1' || event.key === null) refreshCatalog();
+});
+window.addEventListener('pageshow', refreshCatalog);
 for (const card of facilityCards) {
-  const name = card.querySelector('h2').textContent;
-  const available = conditions[name] !== false;
-  card.querySelector('.available').textContent = available ? 'Tersedia' : 'Dalam perawatan';
-  if (!available) card.querySelector('.request').hidden = true;
-  if (name === targetRoom) {
+  if (card.querySelector('h2').textContent === targetRoom) {
     card.classList.add('highlight');
     card.scrollIntoView({block: 'center'});
   }

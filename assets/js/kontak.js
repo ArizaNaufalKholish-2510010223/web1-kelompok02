@@ -35,48 +35,73 @@ function checkPeriod() {
   end.setCustomValidity(reversed ? 'Jam selesai harus setelah jam mulai.' : '');
 }
 
-function checkForm() {
-  checkPeriod();
-  checkAvailability();
+function checkText() {
   nameField.setCustomValidity(nameField.value.trim().length < 3 ? 'Nama minimal tiga karakter.' : '');
   purpose.setCustomValidity(purpose.value.trim().length < 10 ? 'Jelaskan keperluan minimal sepuluh karakter.' : '');
 }
 
-contactForm.addEventListener('input', event => {
+function errorMessage(field) {
+  if (field.validity.customError) return field.validationMessage;
+  if (field === dateField && field.validity.rangeUnderflow) return 'Pilih hari ini atau tanggal berikutnya.';
+  if (field === start || field === end) return 'Pilih waktu dalam jam layanan 08.00–16.00 WITA.';
+  return 'Periksa kolom ' + field.labels[0].textContent + '.';
+}
+
+// Satu pesan menjelaskan kolom pertama yang bermasalah saat dikirim.
+let errorField = null;
+
+function clearError() {
+  if (!errorField) return;
+  errorField.removeAttribute('aria-invalid');
+  errorField.removeAttribute('aria-errormessage');
+  errorField = null;
   feedback.hidden = true;
-  contactForm.querySelector('[aria-invalid]')?.removeAttribute('aria-invalid');
-  if (event.target === nameField || event.target === purpose) event.target.setCustomValidity('');
+}
+
+function refreshError() {
+  if (!errorField) return;
+  if (errorField.validity.valid) return clearError();
+  const message = errorMessage(errorField);
+  if (feedback.textContent !== message) feedback.textContent = message;
+}
+
+contactForm.addEventListener('input', event => {
+  if (feedback.classList.contains('is-success')) {
+    feedback.hidden = true;
+    feedback.classList.remove('is-success');
+  }
+  if (event.target === nameField || event.target === purpose) checkText();
+  if (event.target === itemField) checkAvailability();
   checkPeriod();
+  refreshError();
 });
-itemField.addEventListener('change', checkAvailability);
+
 window.addEventListener('pageshow', () => {
   checkPeriod();
   checkAvailability();
+  refreshError();
 });
 window.addEventListener('storage', event => {
   if (event.key === 'labif02-fasilitas-v1' || event.key === null) {
     checkAvailability();
-    if (itemField.hasAttribute('aria-invalid') && itemField.validity.valid) {
-      itemField.removeAttribute('aria-invalid');
-      feedback.hidden = true;
-    }
+    refreshError();
   }
 });
 
 contactForm.addEventListener('submit', event => {
   event.preventDefault();
-  checkForm();
-  const invalid = [...contactForm.elements].find(field => field.willValidate && !field.checkValidity());
+  checkPeriod();
+  checkText();
+  checkAvailability();
+  clearError();
+  errorField = [...contactForm.elements].find(field => field.willValidate && !field.checkValidity());
   feedback.hidden = false;
-  feedback.classList.toggle('is-success', !invalid);
-  if (invalid) {
-    let message = 'Periksa kolom ' + invalid.labels[0].textContent + '.';
-    if (invalid === dateField && invalid.validity.rangeUnderflow) message = 'Pilih hari ini atau tanggal berikutnya.';
-    if (invalid === start || invalid === end) message = 'Pilih waktu dalam jam layanan 08.00–16.00 WITA.';
-    if (invalid.validity.customError) message = invalid.validationMessage;
-    feedback.textContent = message;
-    invalid.setAttribute('aria-invalid', 'true');
-    invalid.focus();
+  feedback.classList.toggle('is-success', !errorField);
+  if (errorField) {
+    feedback.textContent = errorMessage(errorField);
+    errorField.setAttribute('aria-invalid', 'true');
+    errorField.setAttribute('aria-errormessage', feedback.id);
+    errorField.focus();
     return;
   }
   const date = dateField.valueAsDate.toLocaleDateString('id-ID', { dateStyle: 'long', timeZone: 'UTC' });

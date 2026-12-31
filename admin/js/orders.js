@@ -145,15 +145,34 @@ function showStock() {
 }
 
 // Jika penyimpanan gagal, pertahankan data sementara di tab ini.
+function refreshOrders() {
+  if (warning.hidden) orders = readOrders();
+}
+
 function saveChanges(clearFilters = false) {
   warning.hidden = persistOrders();
   if (clearFilters) resetFilters();
   else renderOrders();
 }
 
+function refreshPage() {
+  refreshOrders();
+  renderOrders();
+  showStock();
+}
+
+window.addEventListener('pageshow', event => {
+  if (event.persisted) refreshPage();
+});
+window.addEventListener('storage', event => {
+  if (event.key === STORAGE_KEY || event.key === null) refreshPage();
+  if (event.key === CONDITION_KEY) showStock();
+});
+
 body.addEventListener('change', event => {
   const select = event.target;
   if (!select.matches('select[data-code]')) return;
+  refreshOrders();
   const order = orders.find(row => row.code === select.dataset.code);
   if (!order || select.value !== statuses[statuses.indexOf(order.status) + 1]) {
     renderOrders();
@@ -195,6 +214,7 @@ addForm.addEventListener('submit', event => {
   if (invalid) return showProblem(invalid, 'Periksa kolom ' + invalid.labels[0].textContent.replace('*', '').trim() + '.');
   const name = nameInput.value.trim();
   if (name.length < 2) return showProblem(nameInput, 'Nama peminjam minimal dua karakter.');
+  refreshOrders();
   const code = codeInput.value.trim().toUpperCase();
   if (orders.some(order => order.code.toUpperCase() === code)) {
     return showProblem(codeInput, 'Kode ' + code + ' sudah ada. Gunakan kode lain.');
@@ -234,7 +254,14 @@ deleteModal.addEventListener('show.bs.modal', event => {
 
 document.getElementById('confirm-delete').addEventListener('click', () => {
   if (!pendingDelete) return;
+  refreshOrders();
+  const current = orders.find(order => order.code === pendingDelete.code);
   bootstrap.Modal.getInstance(deleteModal).hide();
+  if (!current || JSON.stringify(current) !== JSON.stringify(pendingDelete)) {
+    renderOrders();
+    showToast('Data sudah berubah atau dihapus di tab lain. Periksa kembali daftar.');
+    return;
+  }
   orders = orders.filter(order => order.code !== pendingDelete.code);
   saveChanges();
   showToast('Peminjaman ' + pendingDelete.code + ' berhasil dihapus.');

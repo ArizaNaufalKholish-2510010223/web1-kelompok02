@@ -1,0 +1,24 @@
+01  Pertahankan pesan kesalahan pada kolom kontak yang belum valid
+kontak.html  |  assets/js/kontak.js
+
+Tanggal dan jam pengujian  __________
+Browser dan lebar layar  __________
+
+1. Biarkan nama kosong lalu isi email. Pesan nama dan penanda kesalahannya tetap terlihat.
+   Hasil aktual  __________________________
+   Status  [ ] Lulus  [ ] Gagal  [ ] Belum diuji
+
+2. Ketik dua huruf di Nama peminjam. Pesan masih berlaku. Ketik nama lengkap dan pastikan pesan lama hilang.
+   Hasil aktual  __________________________
+   Status  [ ] Lulus  [ ] Gagal  [ ] Belum diuji
+
+3. Kirim lagi saat fasilitas belum dipilih. Fokus berpindah ke isian yang perlu diperbaiki.
+   Hasil aktual  __________________________
+   Status  [ ] Lulus  [ ] Gagal  [ ] Belum diuji
+
+4. Setelah simulasi berhasil, mulai mengisi permintaan baru. Ringkasan lama menghilang.
+   Hasil aktual  __________________________
+   Status  [ ] Lulus  [ ] Gagal  [ ] Belum diuji
+
+Catatan Console  __________________________
+Perubahan yang saya buat dan alasannya  __________________________

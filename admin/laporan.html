@@ -29,7 +29,10 @@
           <h1 class="display-6 fw-semibold mb-2">Laporan peminjaman</h1>
           <p class="text-secondary mb-0">Periksa status peminjaman dan fasilitas yang paling sering digunakan.</p>
         </div>
-        <a class="btn btn-outline-primary" href="index.html">Lihat ringkasan</a>
+        <div class="d-flex gap-2 flex-wrap">
+          <a class="btn btn-outline-primary" href="index.html">Lihat ringkasan</a>
+          <button type="button" id="export-summary" class="btn btn-primary" disabled>Unduh rekap CSV</button>
+        </div>
       </div>
 
       <div class="row g-4">
@@ -100,7 +103,8 @@
               <h2 class="h5 mb-2" id="notes-title">Cara membaca laporan</h2>
               <p class="mb-0 text-secondary">Satu transaksi dapat mencakup beberapa unit. Misalnya, peminjaman tiga laptop dihitung sebagai satu transaksi atau tiga unit.
                 Satu ruang dihitung sebagai satu unit. Persentase mengikuti satuan grafik.
-                Pilihan fasilitas menyaring grafik dan rincian transaksi. Daftar frekuensi selalu mencakup semua fasilitas.</p>
+                Pilihan fasilitas menyaring grafik dan rincian transaksi. Daftar frekuensi selalu mencakup semua fasilitas.
+                Berkas CSV memuat rekap status sesuai pilihan grafik tanpa nama atau kode peminjam.</p>
             </div>
           </section>
         </div>

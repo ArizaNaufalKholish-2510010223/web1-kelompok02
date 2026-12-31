@@ -29,7 +29,10 @@ function renderOrders() {
   body.replaceChildren();
   if (!visible.length) {
     const row = document.createElement('tr');
-    const cell = makeCell(row, 'td', 'Tidak ada peminjaman yang cocok. Ubah kata kunci atau filter.');
+    const message = orders.length === 0
+      ? 'Belum ada peminjaman. Pilih Tambah peminjaman untuk mencatat yang pertama.'
+      : 'Tidak ada peminjaman yang cocok. Ubah kata kunci atau filter.';
+    const cell = makeCell(row, 'td', message);
     cell.colSpan = 6;
     cell.className = 'text-center text-secondary py-4';
     body.append(row);

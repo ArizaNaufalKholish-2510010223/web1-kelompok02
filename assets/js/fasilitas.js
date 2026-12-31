@@ -22,10 +22,20 @@ if (filterButtons.length && catalogCount) {
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', String(active));
     });
+    document.getElementById('reset-katalog').hidden = !query && category === 'semua';
+    if (!visible) {
+      catalogCount.textContent = 'Tidak ada fasilitas yang cocok. Coba kata lain atau hapus filter.';
+      return;
+    }
     catalogCount.textContent = `${visible} dari ${facilityCards.length} fasilitas ditampilkan`;
   }
   filterButtons.forEach((button) => {
     button.addEventListener('click', () => filterCatalog(button.dataset.filter));
+  });
+  document.getElementById('reset-katalog').addEventListener('click', () => {
+    searchField.value = '';
+    filterCatalog('semua');
+    searchField.focus();
   });
   filterCatalog('semua');
 }

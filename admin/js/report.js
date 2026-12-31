@@ -67,6 +67,7 @@ function renderStatusBars() {
   const selected = selectedOrders();
   renderDetails(selected);
   rememberView();
+  exportButton.disabled = selected.length === 0;
   for (const button of document.querySelectorAll('#facility-summary button')) {
     const active = button.value === facilityPicker.value;
     button.setAttribute('aria-pressed', String(active));
@@ -161,6 +162,34 @@ document.getElementById('all-facilities').addEventListener('click', () => {
 
 document.getElementById('report-mode').addEventListener('change', renderStatusBars);
 facilityPicker.addEventListener('change', renderStatusBars);
+const exportButton = document.getElementById('export-summary');
+
+// Rekap agregat saja. Lindungi nama fasilitas yang terbaca sebagai rumus spreadsheet.
+function csvCell(value) {
+  let text = String(value);
+  if (/^\s*[=+@-]/.test(text)) text = "'" + text;
+  return '"' + text.replaceAll('"', '""') + '"';
+}
+
+exportButton.addEventListener('click', () => {
+  const selected = selectedOrders();
+  if (!selected.length) return;
+  const { counts, label } = totalsByStatus(selected);
+  const name = facilityPicker.value || 'Semua fasilitas';
+  const rows = [['Fasilitas', 'Status', 'Satuan', 'Jumlah']];
+  statuses.forEach((status, index) => rows.push([name, status, label, counts[index]]));
+  const csv = rows.map(row => row.map(csvCell).join(',')).join('\r\n');
+  const file = new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(file);
+  const download = document.createElement('a');
+  download.href = url;
+  download.download = 'rekap-labif-' + label + '.csv';
+  document.body.append(download);
+  download.click();
+  download.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
 function restoreReport() {
   const query = new URLSearchParams(location.search);
   unitMode.checked = query.get('satuan') === 'unit';

@@ -7,32 +7,63 @@
   <title>Kontak | Lab Informatika</title>
   <link rel="icon" href="assets/img/favicon.svg">
   <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/main.js" defer>
-</script>
-  <script src="assets/js/kontak.js" defer>
-</script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/kontak.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#konten">Lewati ke konten</a>
   <header class="site-header"><div class="shell header-inner"><a class="brand" href="index.html"><span class="symbol">&lt;/&gt;</span>Lab<span>IF</span></a><button type="button" class="menu-toggle" aria-controls="nav" aria-expanded="false" aria-label="Buka menu navigasi"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><nav class="primary-nav" id="nav" aria-label="Navigasi utama"><a href="index.html">Beranda</a><a href="tentang.html">Profil Lab</a><a href="fasilitas.html">Fasilitas</a><a href="index.html#jadwal">Jadwal</a><a href="kontak.html" aria-current="page">Kontak</a></nav><a class="action borrow" href="kontak.html#contact-form"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg>Pinjam Fasilitas</a></div></header>
-<main class="shell" id="konten">
-    <section><p class="eyebrow">Kontak</p><h1>Hubungi petugas lab</h1>
-<p>Gedung B lantai 2 · lab@example.org · Senin–Jumat, 08.00–16.00 WITA</p>
-</section><form id="contact-form" novalidate>
-<h2>Permintaan peminjaman</h2>
-<p>Simulasi untuk latihan. Semua kolom wajib diisi.</p>
-<label for="nama">Nama peminjam</label>
-<input id="nama" required minlength="3" pattern=".*&#92;S.*">
-<label for="email">Email kampus</label>
-<input id="email" type="email" required>
-<label for="tanggal">Tanggal peminjaman</label>
-<input type="date" id="tanggal" required>
-<label for="item">Ruang atau alat</label><select id="item" required><option value="">Pilih fasilitas</option><option>Lab Pemrograman</option><option>Lab Jaringan</option><option>Ruang Diskusi</option><option>Laptop praktikum</option><option>Monitor eksternal</option></select><label for="tujuan">Jam dan keperluan</label>
-<textarea id="tujuan" minlength="10" required>
-</textarea>
-<button class="action" type="submit">Periksa permintaan</button>
-<p id="form-feedback" role="status" hidden>
-</p>
-</form>
+  <main class="shell" id="konten">
+    <section class="contact-info">
+      <p class="eyebrow"><i></i>Kontak</p>
+      <h1>Hubungi petugas lab</h1>
+      <p>Pilih ruang atau alat, lalu periksa jadwal peminjaman. Untuk memastikan reservasi, hubungi petugas lab.</p>
+      <dl>
+        <dt>Lokasi</dt><dd>Gedung B, lantai 2</dd>
+        <dt>Layanan</dt><dd>Senin–Jumat, 08.00–16.00 WITA</dd>
+        <dt>Email</dt><dd><a href="mailto:lab@example.org">lab@example.org</a></dd>
+      </dl>
+      <a class="request" href="fasilitas.html">Lihat ruang dan alat →</a>
+    </section>
+    <form id="contact-form" aria-labelledby="judul-form" novalidate>
+      <h2 id="judul-form">Permintaan peminjaman</h2>
+      <p>Simulasi saja. Isi semua kolom dengan data contoh.</p>
+      <div class="contact-pair">
+        <div>
+          <label for="nama">Nama peminjam</label>
+          <input id="nama" required minlength="3" maxlength="80" placeholder="Nama lengkap">
+        </div>
+        <div>
+          <label for="email">Email kampus</label>
+          <input id="email" type="email" required placeholder="nama@example.org">
+        </div>
+      </div>
+      <label for="item">Ruang atau alat</label>
+      <select id="item" required aria-describedby="item-hint">
+        <option value="">Pilih fasilitas</option>
+        <option>Lab Pemrograman</option>
+        <option>Lab Jaringan</option>
+        <option>Ruang Diskusi</option>
+        <option>Laptop praktikum</option>
+        <option>Monitor eksternal</option>
+      </select>
+      <p id="item-hint" role="status" hidden></p>
+      <label for="tanggal">Tanggal peminjaman</label>
+      <input type="date" id="tanggal" required>
+      <div class="contact-pair">
+        <div>
+          <label for="mulai">Jam mulai (WITA)</label>
+          <input id="mulai" type="time" min="08:00" max="15:59" required>
+        </div>
+        <div>
+          <label for="selesai">Jam selesai (WITA)</label>
+          <input id="selesai" type="time" min="08:01" max="16:00" required>
+        </div>
+      </div>
+      <label for="tujuan">Keperluan</label>
+      <textarea id="tujuan" minlength="10" maxlength="500" rows="2" required placeholder="Jelaskan kegiatan dalam minimal 10 karakter"></textarea>
+      <button class="action" type="submit">Periksa permintaan</button>
+      <p id="form-feedback" role="status" hidden></p>
+    </form>
   </main>
   <footer><div class="shell"><a class="brand" href="index.html"><span class="symbol">&lt;/&gt;</span>Lab<span>IF</span></a><span>Laboratorium Komputer Prodi Informatika</span><a href="admin/index.html">Dashboard admin ↗</a></div></footer></body></html>

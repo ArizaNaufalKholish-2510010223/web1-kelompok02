@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/img/favicon.svg">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/main.js" defer></script>
-
+  <script src="assets/js/profil.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#konten">Lewati ke konten</a>
@@ -16,12 +16,16 @@
   <main class="shell" id="konten">
     <section class="intro">
       <div>
-        <p class="label">Profil Lab</p>
+        <p class="eyebrow"><i></i>Profil Lab</p>
         <h1>Ruang belajar bersama</h1>
         <p>Laboratorium Komputer Prodi Informatika mendukung praktikum pengembangan aplikasi,
           konfigurasi jaringan, dan diskusi proyek mahasiswa di Gedung B, lantai 2.</p>
         <p>Lab buka Senin–Jumat, pukul 08.00–16.00 WITA. Saat ada praktikum,
           peserta kelas mendapat prioritas penggunaan ruang.</p>
+        <div class="actions" id="layanan" hidden>
+          <strong class="day" id="status-lab"></strong>
+          <span class="time" id="jam-lab"></span>
+        </div>
       </div>
       <img src="assets/img/lab.webp" width="1000" height="708"
            alt="Laptop terbuka dengan cahaya layar pada papan ketik">
@@ -29,30 +33,45 @@
 
     <section aria-labelledby="aturan">
       <h2 id="aturan">Tata tertib</h2>
-      <ol>
-        <li>Isi daftar hadir dan gunakan komputer sesuai nomor meja.</li>
-        <li>Simpan pekerjaan di penyimpanan pribadi sebelum keluar.</li>
-        <li>Minta izin asisten sebelum mengubah konfigurasi jaringan.</li>
-        <li>Kembalikan alat ke meja petugas dan laporkan kerusakan.</li>
-      </ol>
+      <p>Tandai langkah yang sudah kamu lakukan selama menggunakan lab.</p>
+      <div class="panel" id="daftar-aturan" role="group" aria-labelledby="aturan">
+        <label class="info"><input type="checkbox"> Isi daftar hadir dan gunakan komputer sesuai nomor meja.</label>
+        <label class="info"><input type="checkbox"> Minta izin asisten sebelum mengubah konfigurasi jaringan.</label>
+        <label class="info"><input type="checkbox"> Simpan pekerjaan di penyimpanan pribadi sebelum keluar.</label>
+        <label class="info"><input type="checkbox"> Kembalikan alat ke meja petugas dan laporkan kerusakan.</label>
+      </div>
+      <div class="actions" id="kontrol-aturan" hidden>
+        <span class="time" role="status" id="progres-aturan"></span>
+        <button class="action" type="button" id="reset-aturan">Ulangi daftar</button>
+      </div>
     </section>
 
     <div class="lab-guide">
-      <table>
-        <caption>Jadwal praktikum (WITA)</caption>
-        <thead>
-          <tr>
-            <th scope="col">Hari</th>
-            <th scope="col">Jam</th>
-            <th scope="col">Mata kuliah</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Senin</th><td>08.00–10.00</td><td>Pemrograman Web 1</td></tr>
-          <tr><th scope="row">Rabu</th><td>10.00–12.00</td><td>Jaringan Komputer</td></tr>
-          <tr><th scope="row">Jumat</th><td>13.00–15.00</td><td>Basis Data</td></tr>
-        </tbody>
-      </table>
+      <section aria-labelledby="judul-praktikum">
+        <h2 id="judul-praktikum">Jadwal praktikum</h2>
+        <div class="actions" id="kontrol-ruang" hidden>
+          <label class="time" for="ruang-praktikum">Ruang</label>
+          <select id="ruang-praktikum" aria-controls="tabel-praktikum">
+            <option value="">Semua ruang</option>
+          </select>
+        </div>
+        <table id="tabel-praktikum">
+          <caption><small id="jumlah-praktikum" role="status">Jadwal mingguan (WITA)</small></caption>
+          <thead>
+            <tr>
+              <th scope="col">Hari</th>
+              <th scope="col">Jam</th>
+              <th scope="col">Mata kuliah dan ruang</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-hari="1"><th scope="row">Senin</th><td><time datetime="08:00">08.00</time>–<time datetime="10:00">10.00</time></td><td>Pemrograman Web 1<br><small>Lab Pemrograman</small></td></tr>
+            <tr data-hari="3"><th scope="row">Rabu</th><td><time datetime="10:00">10.00</time>–<time datetime="12:00">12.00</time></td><td>Jaringan Komputer<br><small>Lab Jaringan</small></td></tr>
+            <tr data-hari="5"><th scope="row">Jumat</th><td><time datetime="13:00">13.00</time>–<time datetime="15:00">15.00</time></td><td>Basis Data<br><small>Lab Pemrograman</small></td></tr>
+          </tbody>
+        </table>
+        <p class="time" id="agenda-lab" role="status"></p>
+      </section>
       <figure>
         <video controls playsinline preload="metadata" width="1120" height="720"
                aria-label="Cara menyaring jadwal praktikum" aria-describedby="transkrip-jadwal">

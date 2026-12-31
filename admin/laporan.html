@@ -29,18 +29,28 @@
           <h1 class="display-6 fw-semibold mb-2">Laporan peminjaman</h1>
           <p class="text-secondary mb-0">Periksa status peminjaman dan fasilitas yang paling sering digunakan.</p>
         </div>
-        <a class="btn btn-outline-primary" href="index.html">Lihat ringkasan</a>
+        <div class="d-flex gap-2 flex-wrap">
+          <a class="btn btn-outline-primary" href="index.html">Lihat ringkasan</a>
+          <button type="button" id="export-summary" class="btn btn-primary" disabled>Unduh rekap CSV</button>
+        </div>
       </div>
 
       <div class="row g-4">
         <div class="col-xl-7">
           <section class="card h-100" aria-labelledby="status-title">
-            <div class="card-header">
+            <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
               <h2 class="h5 mb-0" id="status-title">Status peminjaman</h2>
+              <!-- Kontrol pilihan mengacu pada contoh Bootstrap 5.3, components/button-group. -->
+              <div class="btn-group btn-group-sm" id="report-mode" role="group" aria-label="Satuan grafik">
+                <input class="btn-check" type="radio" name="metric" id="by-order" value="transaksi" checked>
+                <label class="btn btn-outline-primary" for="by-order">Transaksi</label>
+                <input class="btn-check" type="radio" name="metric" id="by-unit" value="unit">
+                <label class="btn btn-outline-primary" for="by-unit">Unit</label>
+              </div>
             </div>
             <div class="card-body">
               <label for="report-facility" class="form-label">Fasilitas</label>
-              <select id="report-facility" class="form-select" aria-controls="status-bars">
+              <select id="report-facility" class="form-select" aria-controls="status-bars report-rows">
                 <option value="">Semua fasilitas</option>
               </select>
               <p id="report-count" class="text-secondary small mt-2 mb-0" role="status"></p>
@@ -51,20 +61,50 @@
         <div class="col-xl-5">
           <section class="card h-100" aria-labelledby="popular-title">
             <div class="card-header">
-              <h2 class="h5 mb-0" id="popular-title">Frekuensi semua fasilitas</h2>
+              <h2 class="h5 mb-1" id="popular-title">Frekuensi peminjaman</h2>
+              <p class="small text-secondary mb-0">Pilih fasilitas untuk melihat statusnya.</p>
             </div>
             <ul class="list-group list-group-flush" id="facility-summary"></ul>
+            <div class="card-footer">
+              <button type="button" id="all-facilities" class="btn btn-link btn-sm px-0" disabled>Semua fasilitas</button>
+            </div>
           </section>
         </div>
       </div>
+
+      <section class="card mt-4" aria-labelledby="detail-title">
+        <div class="card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <h2 id="detail-title" class="h5 mb-0">Rincian transaksi</h2>
+          <span class="text-secondary small" role="status" id="detail-count"></span>
+        </div>
+        <p class="d-lg-none text-secondary small px-3 pt-2 mb-0">Geser tabel ke samping untuk melihat status dan mengurutkan jumlah unit.</p>
+        <div class="table-responsive" tabindex="0" role="region" aria-label="Rincian transaksi per fasilitas">
+          <table class="table table-hover align-middle mb-0">
+            <caption class="visually-hidden">Peminjaman sesuai pilihan fasilitas, tanpa nama peminjam</caption>
+            <thead>
+              <tr>
+                <th scope="col">Kode</th>
+                <th scope="col">Fasilitas</th>
+                <th scope="col">Status</th>
+                <th scope="col" id="unit-column" aria-sort="none">
+                  <button class="btn btn-link p-0 fw-semibold text-nowrap" type="button" id="sort-units">Unit ↕</button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="report-rows"></tbody>
+          </table>
+        </div>
+      </section>
 
       <div class="row g-4 mt-1">
         <div class="col-12">
           <section class="card" aria-labelledby="notes-title">
             <div class="card-body">
               <h2 class="h5 mb-2" id="notes-title">Cara membaca laporan</h2>
-              <p class="mb-0 text-secondary">Setiap transaksi dihitung satu kali, berapa pun jumlah alatnya.
-                Pilihan fasilitas hanya menyaring grafik status. Daftar frekuensi selalu mencakup semua fasilitas.</p>
+              <p class="mb-0 text-secondary">Satu transaksi dapat mencakup beberapa unit. Misalnya, peminjaman tiga laptop dihitung sebagai satu transaksi atau tiga unit.
+                Satu ruang dihitung sebagai satu unit. Persentase mengikuti satuan grafik.
+                Pilihan fasilitas menyaring grafik dan rincian transaksi. Daftar frekuensi selalu mencakup semua fasilitas.
+                Berkas CSV memuat rekap status sesuai pilihan grafik tanpa nama atau kode peminjam.</p>
             </div>
           </section>
         </div>

@@ -1,11 +1,25 @@
+// Pencarian, perubahan status dan transaksi pada tabel peminjaman.
+const body = document.getElementById('order-rows');
+const searchField = document.getElementById('order-search');
+const statusPicker = document.getElementById('status-filter');
+const facilityFilter = document.getElementById('pilih-alat');
+const addForm = document.getElementById('add-form');
+const addModal = document.getElementById('addModal');
+const addAlert = document.getElementById('add-alert');
+const facilityPicker = document.getElementById('new-fasilitas');
+const nameInput = document.getElementById('new-name');
+const codeInput = document.getElementById('new-code');
+const quantity = document.getElementById('new-qty');
+const newStatus = document.getElementById('new-status');
+const warning = document.getElementById('storage-warning');
 let quantityDirection = 0;
 // Pengelolaan peminjaman dashboard.
 function renderOrders() {
-  const body = document.getElementById('order-rows');
-  if (!body) return;
-  const search = document.getElementById('order-search').value.trim().toLocaleLowerCase('id');
-  const statusFilter = document.getElementById('status-filter').value;
-  const facility = document.getElementById('pilih-alat').value;
+  const current = document.activeElement;
+  const focusCode = current.dataset.code;
+  const search = searchField.value.trim().toLocaleLowerCase('id');
+  const statusFilter = statusPicker.value;
+  const facility = facilityFilter.value;
   const visible = orders.filter((order) =>
     (!facility || order.fasilitas === facility) &&
     (statusFilter === 'semua' || order.status === statusFilter) &&
@@ -35,14 +49,15 @@ function renderOrders() {
     statusSelect.className = 'form-select form-select-sm';
     statusSelect.dataset.code = order.code;
     statusSelect.setAttribute('aria-label', `Status peminjaman ${order.code}`);
-    statuses.forEach((status) => {
+    const step = statuses.indexOf(order.status);
+    statuses.slice(step, step + 2).forEach((status) => {
       const option = document.createElement('option');
       option.value = status;
       option.textContent = status;
       option.selected = order.status === status;
       statusSelect.append(option);
     });
-    statusCell.append(statusSelect);
+    if (step < statuses.length - 1) statusCell.append(statusSelect);
     row.append(statusCell);
     const actionCell = document.createElement('td');
     const deleteButton = document.createElement('button');
@@ -57,9 +72,43 @@ function renderOrders() {
     row.append(actionCell);
     body.append(row);
   });
+  if (focusCode) {
+    const targets = body.querySelectorAll('[data-code]');
+    const sameRow = [...targets].filter(control => control.dataset.code === focusCode);
+    const replacement = sameRow.find(control => control.tagName === current.tagName);
+    (replacement || sameRow[0] || statusPicker).focus({ preventScroll: true });
+  }
   setText('results-count', `${visible.length} dari ${orders.length} peminjaman ditampilkan`);
 }
 
+function syncStatusLink() {
+  const url = new URL(location.href);
+  if (statuses.includes(statusPicker.value)) url.searchParams.set('status', statusPicker.value);
+  else url.searchParams.delete('status');
+  history.replaceState(null, '', url);
+  renderOrders();
+}
+
+function resetFilters() {
+  searchField.value = '';
+  statusPicker.value = 'semua';
+  facilityFilter.value = '';
+  syncStatusLink();
+}
+
+for (const item of labFacilities) {
+  facilityFilter.add(new Option(item.name, item.name));
+  facilityPicker.add(new Option(item.name, item.name));
+}
+const initial = new URLSearchParams(location.search).get('status');
+if (statuses.includes(initial)) statusPicker.value = initial;
+statusPicker.addEventListener('change', syncStatusLink);
+facilityFilter.addEventListener('change', renderOrders);
+searchField.addEventListener('input', renderOrders);
+document.getElementById('reset-peminjaman').addEventListener('click', () => {
+  resetFilters();
+  searchField.focus();
+});
 document.getElementById('urut-jumlah').addEventListener('click', event => {
   quantityDirection = quantityDirection === 1 ? -1 : 1;
   const sort = quantityDirection === 1 ? 'ascending' : 'descending';
@@ -68,109 +117,128 @@ document.getElementById('urut-jumlah').addEventListener('click', event => {
   renderOrders();
 });
 
-function setupDataPage() {
-  const body = document.getElementById('order-rows');
-  if (!body) return;
-  document.getElementById('order-search').addEventListener('input', renderOrders);
-  const statusPicker = document.getElementById('status-filter');
-  const facilityFilter = document.getElementById('pilih-alat');
-  const searchField = document.getElementById('order-search');
-  for (const option of document.getElementById('new-fasilitas').options) {
-    if (option.value) facilityFilter.add(new Option(option.textContent, option.value));
+// Permintaan yang masih menunggu belum mengambil stok fisik.
+function loanProblem(item, qty, status) {
+  if (!item) return 'Pilih fasilitas yang ada dalam inventaris.';
+  if (status !== 'Dikembalikan' && readConditions()[item.name] === false) {
+    return 'Fasilitas sedang dalam perawatan. Pilih fasilitas lain.';
   }
-  facilityFilter.addEventListener('change', renderOrders);
-  function resetFilters() {
-    searchField.value = '';
-    statusPicker.value = 'semua';
-    facilityFilter.value = '';
-    syncStatusLink();
+  if (qty > item.units) return 'Kapasitas maksimal ' + item.units + ' unit.';
+  if (status === 'Dipinjam') {
+    const { remaining } = stockFor(item);
+    if (!remaining) return 'Stok habis. Tunggu pengembalian sebelum serah terima.';
+    if (qty > remaining) return 'Stok tidak cukup. Tersisa ' + remaining + ' unit.';
   }
-  document.getElementById('reset-peminjaman').addEventListener('click', () => {
-    resetFilters();
-    searchField.focus();
-  });
-  function syncStatusLink() {
-    const url = new URL(location.href);
-    if (statuses.includes(statusPicker.value)) url.searchParams.set('status', statusPicker.value);
-    else url.searchParams.delete('status');
-    history.replaceState(null, '', url);
-    renderOrders();
-  }
-  const initial = new URLSearchParams(location.search).get('status');
-  if (statuses.includes(initial)) statusPicker.value = initial;
-  statusPicker.addEventListener('change', syncStatusLink);
-  body.addEventListener('change', (event) => {
-    if (!event.target.matches('select[data-code]')) return;
-    const order = orders.find((item) => item.code === event.target.dataset.code);
-    if (!order) return;
-    order.status = event.target.value;
-    persistOrders();
-    renderOrders();
-    showToast(`Status ${order.code} diubah menjadi ${order.status}.`);
-  });
-
-  const addForm = document.getElementById('add-form');
-  const addAlert = document.getElementById('add-alert');
-  document.getElementById('addModal').addEventListener('shown.bs.modal', () => document.getElementById('new-code').focus());
-  addForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    addAlert.hidden = true;
-    const invalid = [...addForm.elements].find((field) => field.willValidate && !field.checkValidity());
-    if (invalid) {
-      addAlert.textContent = `Periksa kolom ${invalid.labels?.[0]?.textContent.replace('*', '').trim() || 'yang wajib diisi'}.`;
-      addAlert.hidden = false;
-      invalid.focus();
-      return;
-    }
-    const form = new FormData(addForm);
-    const code = String(form.get('kode')).trim().toUpperCase();
-    if (orders.some((order) => order.code.toUpperCase() === code)) {
-      addAlert.textContent = `Kode ${code} sudah ada. Gunakan kode lain.`;
-      addAlert.hidden = false;
-      document.getElementById('new-code').focus();
-      return;
-    }
-    const facility = form.get('fasilitas');
-    let conditions = {};
-    try {
-      conditions = JSON.parse(localStorage.getItem('labif02-fasilitas-v1')) || {};
-    } catch { /* Gunakan status awal inventaris. */ }
-    if (conditions[facility] === false && form.get('status') !== 'Dikembalikan') {
-      addAlert.textContent = 'Fasilitas sedang dalam perawatan. Pilih fasilitas lain.';
-      addAlert.hidden = false;
-      return;
-    }
-    const capacity = {'Lab Pemrograman': 1, 'Lab Jaringan': 1, 'Ruang Diskusi': 1, 'Laptop praktikum': 12, 'Monitor eksternal': 6};
-    if (Number(form.get('jumlah')) > capacity[facility]) {
-      addAlert.textContent = 'Jumlah melebihi kapasitas. Maksimal ' + capacity[facility] + ' unit.';
-      addAlert.hidden = false;
-      return;
-    }
-    orders.push({ code, name: String(form.get('nama')).trim(), fasilitas: String(form.get('fasilitas')), qty: Number(form.get('jumlah')), status: String(form.get('status')) });
-    persistOrders();
-    resetFilters();
-    bootstrap.Modal.getInstance(document.getElementById('addModal')).hide();
-    addForm.reset();
-    showToast(`Peminjaman ${code} berhasil ditambahkan.`);
-  });
-
-  let deleteCode = null;
-  const deleteModal = document.getElementById('deleteModal');
-  deleteModal.addEventListener('show.bs.modal', (event) => {
-    // relatedTarget adalah tombol Hapus yang membuka modal.
-    deleteCode = event.relatedTarget?.dataset.code ?? null;
-    setText('delete-code', deleteCode || '');
-  });
-  document.getElementById('confirm-delete').addEventListener('click', () => {
-    if (!deleteCode) return;
-    orders = orders.filter((order) => order.code !== deleteCode);
-    persistOrders();
-    renderOrders();
-    bootstrap.Modal.getInstance(deleteModal).hide();
-    showToast(`Peminjaman ${deleteCode} berhasil dihapus.`);
-    deleteCode = null;
-  });
-  renderOrders();
+  return '';
 }
 
-setupDataPage();
+function showStock() {
+  const item = labFacilities.find(item => item.name === facilityPicker.value);
+  let message = '';
+  if (item) {
+    const { remaining } = stockFor(item);
+    message = readConditions()[item.name] === false
+      ? 'Dalam perawatan. Hanya pengembalian yang dapat dicatat.'
+      : remaining + ' dari ' + item.units + ' unit tersedia untuk diserahkan.';
+  }
+  setText('stok-info', message);
+}
+
+// Jika penyimpanan gagal, pertahankan data sementara di tab ini.
+function saveChanges(clearFilters = false) {
+  warning.hidden = persistOrders();
+  if (clearFilters) resetFilters();
+  else renderOrders();
+}
+
+body.addEventListener('change', event => {
+  const select = event.target;
+  if (!select.matches('select[data-code]')) return;
+  const order = orders.find(row => row.code === select.dataset.code);
+  if (!order || select.value !== statuses[statuses.indexOf(order.status) + 1]) {
+    renderOrders();
+    showToast('Status sudah berubah. Periksa kembali peminjaman ini.');
+    return;
+  }
+  const item = labFacilities.find(item => item.name === order.fasilitas);
+  const problem = loanProblem(item, order.qty, select.value);
+  if (problem && select.value !== 'Dikembalikan') {
+    renderOrders();
+    showToast(problem);
+    return;
+  }
+  order.status = select.value;
+  saveChanges();
+  showToast(`Status ${order.code} diubah menjadi ${order.status}.`);
+});
+
+function showProblem(field, message) {
+  addAlert.textContent = message;
+  addAlert.hidden = false;
+  field.focus();
+}
+
+facilityPicker.addEventListener('change', showStock);
+addModal.addEventListener('shown.bs.modal', () => {
+  codeInput.focus();
+  showStock();
+});
+addModal.addEventListener('hidden.bs.modal', () => {
+  addForm.reset();
+  addAlert.hidden = true;
+  showStock();
+});
+
+addForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const invalid = [...addForm.elements].find(field => field.willValidate && !field.checkValidity());
+  if (invalid) return showProblem(invalid, 'Periksa kolom ' + invalid.labels[0].textContent.replace('*', '').trim() + '.');
+  const name = nameInput.value.trim();
+  if (name.length < 2) return showProblem(nameInput, 'Nama peminjam minimal dua karakter.');
+  const code = codeInput.value.trim().toUpperCase();
+  if (orders.some(order => order.code.toUpperCase() === code)) {
+    return showProblem(codeInput, 'Kode ' + code + ' sudah ada. Gunakan kode lain.');
+  }
+  const item = labFacilities.find(item => item.name === facilityPicker.value);
+  const qty = quantity.valueAsNumber;
+  const status = newStatus.value;
+  const problem = loanProblem(item, qty, status);
+  if (problem) {
+    const field = item && readConditions()[item.name] !== false ? quantity : facilityPicker;
+    return showProblem(field, problem);
+  }
+  orders.push({ code, name, fasilitas: item.name, qty, status });
+  saveChanges(true);
+  bootstrap.Modal.getInstance(addModal).hide();
+  showToast('Peminjaman ' + code + ' berhasil ditambahkan.');
+});
+
+const deleteModal = document.getElementById('deleteModal');
+let pendingDelete;
+
+// Lepas fokus sebelum Bootstrap menyembunyikan modal dari pembaca layar.
+for (const modal of [addModal, deleteModal]) {
+  modal.addEventListener('hide.bs.modal', () => {
+    if (modal.contains(document.activeElement)) document.activeElement.blur();
+  });
+}
+deleteModal.addEventListener('hidden.bs.modal', () => {
+  if (document.activeElement === document.body) searchField.focus({ preventScroll: true });
+});
+deleteModal.addEventListener('show.bs.modal', event => {
+  const code = event.relatedTarget?.dataset.code;
+  pendingDelete = orders.find(order => order.code === code);
+  if (!pendingDelete) return event.preventDefault();
+  setText('delete-code', code + ' (' + pendingDelete.name + ')');
+});
+
+document.getElementById('confirm-delete').addEventListener('click', () => {
+  if (!pendingDelete) return;
+  bootstrap.Modal.getInstance(deleteModal).hide();
+  orders = orders.filter(order => order.code !== pendingDelete.code);
+  saveChanges();
+  showToast('Peminjaman ' + pendingDelete.code + ' berhasil dihapus.');
+  pendingDelete = null;
+});
+
+renderOrders();

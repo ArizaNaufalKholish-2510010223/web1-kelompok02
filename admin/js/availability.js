@@ -30,6 +30,7 @@ function inventoryStock(item) {
 }
 
 const inventoryRows = document.getElementById('availability-rows');
+const conditionFilter = document.getElementById('filter-kondisi');
 const labels = { ready: 'Siap dipinjam', full: 'Terpakai penuh', repair: 'Dalam perawatan' };
 const colors = { ready: 'status-ready', full: 'status-process', repair: 'status-waiting' };
 let conditions = inventoryConditions();
@@ -41,6 +42,7 @@ function renderAvailability() {
     const maintenance = conditions[item.name] === false;
     let state = remaining ? 'ready' : 'full';
     if (maintenance) state = 'repair';
+    if (conditionFilter.value && conditionFilter.value !== state) return;
 
     const row = inventoryRows.insertRow();
     const title = makeCell(row, 'th', item.name);
@@ -65,6 +67,12 @@ function renderAvailability() {
   });
 
   const count = inventoryRows.rows.length;
+  if (!count) {
+    const empty = inventoryRows.insertRow().insertCell();
+    empty.colSpan = 6;
+    empty.className = 'text-center text-secondary py-4';
+    empty.textContent = 'Tidak ada fasilitas dengan kondisi ini. Coba pilih Semua kondisi.';
+  }
   setText('availability-count', count + ' dari ' + inventoryItems.length + ' fasilitas ditampilkan');
 }
 
@@ -82,4 +90,5 @@ inventoryRows.addEventListener('click', event => {
   showToast(item.name + (wasInService ? ' dalam perawatan.' : ' selesai dirawat.'));
 });
 
+conditionFilter.addEventListener('change', renderAvailability);
 renderAvailability();

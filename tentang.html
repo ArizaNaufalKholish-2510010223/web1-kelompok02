@@ -47,21 +47,30 @@
     </section>
 
     <div class="lab-guide">
-      <table>
-        <caption>Jadwal praktikum (WITA)</caption>
-        <thead>
-          <tr>
-            <th scope="col">Hari</th>
-            <th scope="col">Jam</th>
-            <th scope="col">Mata kuliah</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Senin</th><td>08.00–10.00</td><td>Pemrograman Web 1</td></tr>
-          <tr><th scope="row">Rabu</th><td>10.00–12.00</td><td>Jaringan Komputer</td></tr>
-          <tr><th scope="row">Jumat</th><td>13.00–15.00</td><td>Basis Data</td></tr>
-        </tbody>
-      </table>
+      <section aria-labelledby="judul-praktikum">
+        <h2 id="judul-praktikum">Jadwal praktikum</h2>
+        <div class="actions" id="kontrol-ruang" hidden>
+          <label class="time" for="ruang-praktikum">Ruang</label>
+          <select id="ruang-praktikum" aria-controls="tabel-praktikum">
+            <option value="">Semua ruang</option>
+          </select>
+        </div>
+        <table id="tabel-praktikum">
+          <caption><small id="jumlah-praktikum" role="status">Jadwal mingguan (WITA)</small></caption>
+          <thead>
+            <tr>
+              <th scope="col">Hari</th>
+              <th scope="col">Jam</th>
+              <th scope="col">Mata kuliah dan ruang</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Senin</th><td>08.00–10.00</td><td>Pemrograman Web 1<br><small>Lab Pemrograman</small></td></tr>
+            <tr><th scope="row">Rabu</th><td>10.00–12.00</td><td>Jaringan Komputer<br><small>Lab Jaringan</small></td></tr>
+            <tr><th scope="row">Jumat</th><td>13.00–15.00</td><td>Basis Data<br><small>Lab Pemrograman</small></td></tr>
+          </tbody>
+        </table>
+      </section>
       <figure>
         <video controls playsinline preload="metadata" width="1120" height="720"
                aria-label="Cara menyaring jadwal praktikum" aria-describedby="transkrip-jadwal">

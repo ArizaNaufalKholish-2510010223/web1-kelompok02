@@ -46,3 +46,24 @@ ulangi.addEventListener('click', () => {
 document.getElementById('kontrol-aturan').hidden = false;
 window.addEventListener('pageshow', hitungLangkah);
 hitungLangkah();
+
+const ruangPraktikum = document.getElementById('ruang-praktikum');
+const jadwal = [...document.querySelectorAll('#tabel-praktikum tbody tr')];
+const namaRuang = baris => baris.querySelector('small').textContent;
+for (const nama of new Set(jadwal.map(namaRuang))) {
+  ruangPraktikum.add(new Option(nama, nama));
+}
+
+function saringJadwal() {
+  let jumlah = 0;
+  for (const baris of jadwal) {
+    baris.hidden = ruangPraktikum.value !== '' && namaRuang(baris) !== ruangPraktikum.value;
+    if (!baris.hidden) jumlah++;
+  }
+  document.getElementById('jumlah-praktikum').textContent = jumlah + ' sesi per minggu (WITA)';
+}
+
+document.getElementById('kontrol-ruang').hidden = false;
+ruangPraktikum.addEventListener('change', saringJadwal);
+window.addEventListener('pageshow', saringJadwal);
+saringJadwal();

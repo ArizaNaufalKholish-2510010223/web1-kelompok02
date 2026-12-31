@@ -33,12 +33,17 @@
 
     <section aria-labelledby="aturan">
       <h2 id="aturan">Tata tertib</h2>
-      <ol>
-        <li>Isi daftar hadir dan gunakan komputer sesuai nomor meja.</li>
-        <li>Simpan pekerjaan di penyimpanan pribadi sebelum keluar.</li>
-        <li>Minta izin asisten sebelum mengubah konfigurasi jaringan.</li>
-        <li>Kembalikan alat ke meja petugas dan laporkan kerusakan.</li>
-      </ol>
+      <p>Tandai langkah yang sudah kamu lakukan selama menggunakan lab.</p>
+      <div class="panel" id="daftar-aturan" role="group" aria-labelledby="aturan">
+        <label class="info"><input type="checkbox"> Isi daftar hadir dan gunakan komputer sesuai nomor meja.</label>
+        <label class="info"><input type="checkbox"> Minta izin asisten sebelum mengubah konfigurasi jaringan.</label>
+        <label class="info"><input type="checkbox"> Simpan pekerjaan di penyimpanan pribadi sebelum keluar.</label>
+        <label class="info"><input type="checkbox"> Kembalikan alat ke meja petugas dan laporkan kerusakan.</label>
+      </div>
+      <div class="actions" id="kontrol-aturan" hidden>
+        <span class="time" role="status" id="progres-aturan"></span>
+        <button class="action" type="button" id="reset-aturan">Ulangi daftar</button>
+      </div>
     </section>
 
     <div class="lab-guide">

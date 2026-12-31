@@ -82,6 +82,12 @@ inventoryRows.addEventListener('click', event => {
   const item = inventoryItems[Number(button.dataset.index)];
   const wasInService = conditions[item.name] !== false;
   const current = inventoryConditions();
+  orders = readOrders();
+  const { borrowed } = inventoryStock(item);
+  if (wasInService && borrowed) {
+    const message = item.name + ' masih dipinjam (' + borrowed + ' unit). Mulai perawatan dan hentikan peminjaman baru?';
+    if (!window.confirm(message)) return;
+  }
   const next = { ...current, [item.name]: !wasInService };
   try { localStorage.setItem(inventoryKey, JSON.stringify(next)); }
   catch { /* Pertahankan data sementara pada tab ini. */ }

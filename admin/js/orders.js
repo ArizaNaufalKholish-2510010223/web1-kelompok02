@@ -1,3 +1,4 @@
+let quantityDirection = 0;
 // Pengelolaan peminjaman dashboard.
 function renderOrders() {
   const body = document.getElementById('order-rows');
@@ -10,6 +11,7 @@ function renderOrders() {
     (statusFilter === 'semua' || order.status === statusFilter) &&
     [order.code, order.name, order.fasilitas].some((value) => value.toLocaleLowerCase('id').includes(search))
   );
+  if (quantityDirection) visible.sort((a, b) => quantityDirection * (a.qty - b.qty));
   body.replaceChildren();
   if (!visible.length) {
     const row = document.createElement('tr');
@@ -57,6 +59,14 @@ function renderOrders() {
   });
   setText('results-count', `${visible.length} dari ${orders.length} peminjaman ditampilkan`);
 }
+
+document.getElementById('urut-jumlah').addEventListener('click', event => {
+  quantityDirection = quantityDirection === 1 ? -1 : 1;
+  const sort = quantityDirection === 1 ? 'ascending' : 'descending';
+  document.getElementById('urut-kolom').setAttribute('aria-sort', sort);
+  event.currentTarget.textContent = quantityDirection === 1 ? 'Jumlah ↑' : 'Jumlah ↓';
+  renderOrders();
+});
 
 function setupDataPage() {
   const body = document.getElementById('order-rows');

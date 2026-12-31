@@ -19,6 +19,12 @@ function totalsByStatus(selected) {
 
 function renderStatusBars() {
   const selected = selectedOrders();
+  for (const button of document.querySelectorAll('#facility-summary button')) {
+    const active = button.value === facilityPicker.value;
+    button.setAttribute('aria-pressed', String(active));
+    button.classList.toggle('active', active);
+  }
+  document.getElementById('all-facilities').disabled = !facilityPicker.value;
   const { counts, total, label: metric } = totalsByStatus(selected);
   const bars = document.getElementById('status-bars');
   bars.replaceChildren();
@@ -53,6 +59,7 @@ function renderStatusBars() {
 // Daftar frekuensi mencakup seluruh transaksi, termasuk yang telah dikembalikan.
 function renderReport() {
   const list = document.getElementById('facility-summary');
+  const focused = list.contains(document.activeElement) ? document.activeElement.value : null;
   list.replaceChildren();
   const counts = new Map();
   orders.forEach(order => counts.set(order.fasilitas, (counts.get(order.fasilitas) || 0) + 1));
@@ -66,23 +73,44 @@ function renderReport() {
     empty.textContent = 'Belum ada data fasilitas.';
     list.append(empty);
   }
-  const facilities = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+  const facilities = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'id'));
   facilities.forEach(([name, count]) => {
     facilityPicker.append(new Option(name, name));
     const item = document.createElement('li');
-    item.className = 'list-group-item d-flex justify-content-between gap-2 py-3';
+    item.className = 'list-group-item p-0';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.value = name;
+    button.className = 'list-group-item list-group-item-action border-0 d-flex justify-content-between gap-2 py-3';
+    button.setAttribute('aria-controls', 'status-bars');
     const label = document.createElement('span');
     label.className = 'text-break';
     label.textContent = name;
     const value = document.createElement('strong');
     value.className = 'text-nowrap';
     value.textContent = count + ' kali';
-    item.append(label, value);
+    button.append(label, value);
+    button.addEventListener('click', () => {
+      facilityPicker.value = facilityPicker.value === name ? '' : name;
+      renderStatusBars();
+      facilityPicker.focus();
+    });
+    item.append(button);
     list.append(item);
   });
   if (counts.has(previous)) facilityPicker.value = previous;
   renderStatusBars();
+  if (focused !== null) {
+    const target = [...list.querySelectorAll('button')].find(button => button.value === focused);
+    (target || document.getElementById('by-order')).focus({ preventScroll: true });
+  }
 }
+
+document.getElementById('all-facilities').addEventListener('click', () => {
+  facilityPicker.value = '';
+  renderStatusBars();
+  facilityPicker.focus();
+});
 
 document.getElementById('report-mode').addEventListener('change', renderStatusBars);
 facilityPicker.addEventListener('change', renderStatusBars);

@@ -31,6 +31,7 @@ function inventoryStock(item) {
 
 const inventoryRows = document.getElementById('availability-rows');
 const conditionFilter = document.getElementById('filter-kondisi');
+const inventoryError = document.getElementById('simpan-gagal');
 const labels = { ready: 'Siap dipinjam', full: 'Terpakai penuh', repair: 'Dalam perawatan' };
 const colors = { ready: 'status-ready', full: 'status-process', repair: 'status-waiting' };
 let conditions = inventoryConditions();
@@ -89,8 +90,14 @@ inventoryRows.addEventListener('click', event => {
     if (!window.confirm(message)) return;
   }
   const next = { ...current, [item.name]: !wasInService };
-  try { localStorage.setItem(inventoryKey, JSON.stringify(next)); }
-  catch { /* Pertahankan data sementara pada tab ini. */ }
+  try {
+    localStorage.setItem(inventoryKey, JSON.stringify(next));
+  } catch {
+    inventoryError.textContent = 'Kondisi belum diubah. Izinkan penyimpanan di peramban ini, lalu coba kembali.';
+    inventoryError.hidden = false;
+    return;
+  }
+  inventoryError.hidden = true;
   conditions = next;
   renderAvailability();
   showToast(item.name + (wasInService ? ' dalam perawatan.' : ' selesai dirawat.'));

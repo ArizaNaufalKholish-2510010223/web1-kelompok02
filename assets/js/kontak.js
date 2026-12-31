@@ -28,9 +28,24 @@ function checkAvailability() {
 
 function checkPeriod() {
   // WITA selalu UTC+8, termasuk saat perangkat pengguna memakai zona waktu lain.
-  dateField.min = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+  const nowWita = new Date(Date.now() + 8 * 3600000).toISOString();
+  const today = nowWita.slice(0, 10);
+  const currentMinute = nowWita.slice(11, 16);
+  dateField.min = today;
   const day = dateField.valueAsDate?.getUTCDay();
   dateField.setCustomValidity(day === 0 || day === 6 ? 'Pilih Senin sampai Jumat.' : '');
+
+  // Input waktu memakai HH:mm. Menit yang sedang berjalan masih boleh dipilih.
+  const past = dateField.value === today && start.value && start.value < currentMinute;
+  const withinHours = !start.validity.rangeUnderflow && !start.validity.rangeOverflow;
+  let message = '';
+  if (past && withinHours) {
+    message = currentMinute >= '16:00'
+      ? 'Layanan hari ini sudah tutup. Pilih hari kerja berikutnya.'
+      : 'Jam mulai sudah lewat. Pilih pukul ' + currentMinute + ' WITA atau setelahnya.';
+  }
+  start.setCustomValidity(message);
+
   const reversed = start.value && end.value && end.value <= start.value;
   end.setCustomValidity(reversed ? 'Jam selesai harus setelah jam mulai.' : '');
 }

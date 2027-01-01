@@ -4,7 +4,7 @@
 
 Pemrograman Web 1 (TIF1303), kelas 3A
 
-## Minggu ke-1 (29–31 Desember 2026)
+## Minggu ke-1 (29 Desember 2026 – 1 Januari 2027)
 
 Tabel ini merangkum hasil pada tiap bagian proyek berdasarkan pembagian tugas dan perubahan di repositori. Kolom terakhir berisi usulan tindak lanjut.
 
@@ -83,5 +83,40 @@ Lighthouse memberi peringatan tentang kecepatan prosesor. Pada Beranda, waktu to
 | [Profil Lab](uji-pages/nu-profil.png) | 0 / 0 | [Peminjaman](uji-pages/nu-peminjaman.png) | 0 / 0 |
 | [Fasilitas](uji-pages/nu-fasilitas.png) | 0 / 0 | [Inventaris](uji-pages/nu-inventaris.png) | 0 / 0 |
 | [Kontak](uji-pages/nu-kontak.png) | 0 / 0 | [Laporan](uji-pages/nu-laporan.png) | 0 / 0 |
+
+[Unduh laporan PDF beserta lampiran D dan E](laporan.pdf)
+
+### 1 Januari 2027 — Optimasi Beranda dan pengujian ulang
+
+Pengujian menggunakan [versi c69cfeb](https://github.com/ArizaNaufalKholish-2510010223/web1-kelompok02/commit/c69cfeb457666fdd433dcb01f942f8a6f94a02e7) di GitHub Pages. Lighthouse 13.9.1 mengukur tiap halaman tiga kali dalam mode ponsel. Setiap sel uji berisi skor **Performance / Accessibility** dan tautan ke tangkapan layar. Batas modul untuk setiap kategori adalah 80. Median dipakai untuk merangkum tiga percobaan.
+
+| Halaman | Uji 1 | Uji 2 | Uji 3 | Median | Kesimpulan |
+| --- | --- | --- | --- | --- | --- |
+| [Beranda](https://arizanaufalkholish-2510010223.github.io/web1-kelompok02/) | [99 / 100](uji-ulang/lh-beranda.png) | [94 / 100](uji-ulang/lh-beranda-2.png) | [86 / 100](uji-ulang/lh-beranda-3.png) | 94 / 100 | Kedua median mencapai 80 atau lebih |
+| [Ringkasan](https://arizanaufalkholish-2510010223.github.io/web1-kelompok02/admin/) | [82 / 100](uji-ulang/lh-ringkasan.png) | [86 / 100](uji-ulang/lh-ringkasan-2.png) | [87 / 100](uji-ulang/lh-ringkasan-3.png) | 86 / 100 | Kedua median mencapai 80 atau lebih |
+
+Pada 31 Desember, median Performance Beranda adalah 66 dan Ringkasan 84. Setelah [PR #11](https://github.com/ArizaNaufalKholish-2510010223/web1-kelompok02/pull/11), browser memilih gambar utama berdasarkan lebar dan kepadatan layar. Dalam simulasi ponsel, berkas WebP berkurang dari 218.592 menjadi 53.060 byte. Gambar utama mendapat prioritas tinggi. Halaman publik dan dashboard memakai font Manrope dalam format WOFF2.
+
+**Cara membaca hasil.** Waktu mulai Chrome dan beban prosesor berubah antarpercobaan. Lighthouse memberi peringatan tentang kecepatan prosesor pada beberapa pengukuran. Tabel memakai tiga putaran konfirmasi dalam satu sesi Chrome setelah satu putaran pemanasan. Lighthouse membersihkan cache pada setiap navigasi. Profil ponsel dan simulasi jaringan tetap sama. Perbedaan skor tidak dapat dikaitkan seluruhnya dengan perubahan gambar dan font.
+
+| Tahap pada 1 Januari | Performance Beranda | Performance Ringkasan |
+| --- | --- | --- |
+| Chrome dibuka ulang setiap uji | 63, 60, 68 | 89, 74, 68 |
+| Satu sesi Chrome | 63, 90, 96 | 80, 89, 92 |
+| Pemanasan sebelum konfirmasi | 65 | 88 |
+| Konfirmasi | 99, 94, 86 | 82, 86, 87 |
+
+Pada satu uji diagnostik terpisah, Beranda mendapat 67. Lighthouse tidak mengaitkan tugas terlama dengan berkas tertentu. Seluruh hasil konfirmasi di atas menggunakan pengaturan standar Lighthouse Mobile.
+
+**Pemeriksaan HTML.** Kedua alamat validator W3C mengarah ke [pemberitahuan gangguan layanan](https://status.w3.org/incidents/rldclvrkyfxb). Delapan berkas HTML dari GitHub Pages cocok dengan revisi yang diuji. Nu HTML Checker 26.12.22 memeriksa salinan tersebut di laptop dan mencatat 0 galat dan 0 peringatan. Validasi daring W3C masih perlu dikonfirmasi. Alamat 127.0.0.1 pada tangkapan layar adalah lokasi berkas hasil uji. Alamat halaman yang diperiksa tertera di dalam hasil.
+
+| Halaman publik | Galat / peringatan | Halaman admin | Galat / peringatan |
+| --- | --- | --- | --- |
+| [Beranda](uji-ulang/nu-beranda.png) | 0 / 0 | [Ringkasan](uji-ulang/nu-ringkasan.png) | 0 / 0 |
+| [Profil Lab](uji-ulang/nu-profil.png) | 0 / 0 | [Peminjaman](uji-ulang/nu-peminjaman.png) | 0 / 0 |
+| [Fasilitas](uji-ulang/nu-fasilitas.png) | 0 / 0 | [Inventaris](uji-ulang/nu-inventaris.png) | 0 / 0 |
+| [Kontak](uji-ulang/nu-kontak.png) | 0 / 0 | [Laporan](uji-ulang/nu-laporan.png) | 0 / 0 |
+
+[Respons layanan W3C](uji-ulang/w3c.png)
 
 [Unduh laporan PDF beserta lampiran D dan E](laporan.pdf)

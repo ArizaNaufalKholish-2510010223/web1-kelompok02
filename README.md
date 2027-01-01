@@ -55,4 +55,4 @@ Video [panduan jadwal](assets/media/panduan-jadwal.webm) direkam dari Beranda La
 
 ## Versi LabIF
 
-Ilustrasi isometrik studio.webp dibuat menggunakan OpenAI ImageGen. Font [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope) disertakan dengan SIL Open Font License di assets/OFL.txt. Pilih hari di Beranda untuk menyaring praktikum. Status pemeliharaan dari Inventaris admin dibaca pada halaman Fasilitas dan saat validasi formulir di peramban yang sama. Pengajuan publik hanya simulasi dan tidak mengirim data ke server.
+Ilustrasi isometrik studio.webp dibuat menggunakan OpenAI ImageGen. Versi 480 dan 800 piksel berasal dari gambar yang sama. Font [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope) disediakan dalam format WOFF2 dengan SIL Open Font License di assets/OFL.txt. Pilih hari di Beranda untuk menyaring praktikum. Status pemeliharaan dari Inventaris admin dibaca pada halaman Fasilitas dan saat validasi formulir di peramban yang sama. Pengajuan publik hanya simulasi dan tidak mengirim data ke server.

@@ -1,4 +1,4 @@
-@font-face{font-family:Manrope;src:url('../manrope.ttf') format('truetype');font-weight:200 800;font-display:swap}
+@font-face{font-family:Manrope;src:url('../manrope.woff2') format('woff2');font-weight:200 800;font-display:swap}
 
 :root{--ink:#101e3c;--blue:#2155e7;--muted:#52617b;--line:#dfe6f2;--soft:#edf3ff;--paper:#fff;--font-utama:Manrope,Arial,sans-serif}
 
